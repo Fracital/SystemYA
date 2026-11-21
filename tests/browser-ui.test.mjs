@@ -313,7 +313,8 @@ test(
       const js = await readFile(join(out, `ma.${runtime.stamp}.js`), "utf8");
       // (the minifier joins it to the consts before it once it follows TOR_REQUESTED)
       assert.match(js, /(?:const |,)DIRECTORY="\/vendor\/rt\/"/);
-      assert.doesNotMatch(js, /stomp-tor/);
+      // no Tor-mode directory (the Tor client's channel name, stomp-tor-client:, names none)
+      assert.doesNotMatch(js, /\/stomp-tor\//);
       assert.match(js, /\/vendor\/rt\/ln\.[0-9a-f]{8}\.js/);
       // frame.js calls this global of the UI's script, so the copy keeps its name
       assert.match(js, /async function navigate\(/);
@@ -377,13 +378,24 @@ test(
     assert.match(js, /const DIRECTORY = '\/vendor\/rt\/';/);
     // no Tor relay: the choice is never read and its box is not offered
     if (features.tor) {
-      assert.match(js, /const TOR_REQUESTED = false && /);
+      if (features.profile) {
+        // the choice is the profile's (pm/profile.js), which is never Tor's
+        assert.match(js, /const TOR_REQUESTED = PMProfile\.tor;/);
+        const profile = applyPatches(
+          "pm/profile.js",
+          await readFile(new URL("pm/profile.js", demo), "utf8"),
+          table["pm/profile.js"],
+        );
+        assert.match(profile, /const tor = false;/);
+        assert.doesNotMatch(profile, /query\.has\('tor'\)/);
+      } else assert.match(js, /const TOR_REQUESTED = false && /);
       assert.match(html, /id="torLabel" hidden/);
     }
     // the copy is no installable app: no manifest link, no title bar color, no Install item
     assert.doesNotMatch(html, /manifest|theme-color|menuInstall|pmAppManifest/);
-    // the opt-in call mode stays off
-    if (features.dialing) assert.match(js, /const JUST_CALL = false;/);
+    // the opt-in call mode stays off; dialing as the default (623ea88) is left on
+    if (features.dialing && !features.dialingDefault)
+      assert.match(js, /const JUST_CALL = false;/);
     // SystemYA serves no offline.html: Download is hidden, names no file and no package
     if (features.offline) {
       assert.match(html, /id="offlineDownload" hidden/);

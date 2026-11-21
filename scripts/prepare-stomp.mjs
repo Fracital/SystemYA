@@ -60,8 +60,9 @@ export const OPTIONAL = new Set([
 /** Keys that name no file in dist/: the service worker makes the page itself, so the build gives
  * each a short neutral name with the stamp, as it does the files, and copies nothing. Just call
  * stomp's call page (callPage, the one page every dialed frame loads) came after
- * 4.2.0-nightly.202611201538; a build ships its name when the controller has the key. SystemYA
- * does not opt in to dialing, so nothing asks for it. */
+ * 4.2.0-nightly.202611201538; a build ships its name when the controller has the key. The UI
+ * dials by default since 4.2.0-nightly.202611211727 (where the browser can), so every tab's
+ * frame loads it. */
 export const NAME_ONLY = Object.freeze({
   callPage: "pg.html",
 });

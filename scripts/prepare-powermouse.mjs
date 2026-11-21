@@ -26,9 +26,11 @@ export function patches({
   names,
   upstreamOmnibox = false,
   tor = false,
+  profile = false,
   torState = false,
   appShell = false,
   dialing = false,
+  dialingDefault = false,
   offline = false,
   offlineFile = null,
 }) {
@@ -46,7 +48,7 @@ export function patches({
         ],
         `const DIRECTORY = '${directory}';`,
       ],
-      ...(tor
+      ...(tor && !profile
         ? // SystemYA has no Tor relay: the choice is never read (a saved stomp-demo:tor or a
           // ?tor would otherwise stop the browser with "Tor relay unavailable"), and its box is
           // hidden (index.html below).
@@ -57,9 +59,19 @@ export function patches({
             ],
           ]
         : []),
-      ...(torState
+      // With the profile (pm/profile.js), the choice is the profile's, which is never Tor's
+      // (pm/profile.js below); main.js must still take it from there.
+      ...(tor && profile
+        ? [
+            [
+              "const TOR_REQUESTED = PMProfile.tor;",
+              "const TOR_REQUESTED = PMProfile.tor;",
+            ],
+          ]
+        : []),
+      ...(torState && !profile
         ? // Tor's readiness (8cbf81f) is never asked for (TOR_REQUESTED is false), and its
-          // words stay the relay's
+          // words stay the relay's (the line is gone with the in-browser Tor client)
           [
             [
               "'Tor is not running on the server. Proxied pages load once it is.'",
@@ -67,7 +79,7 @@ export function patches({
             ],
           ]
         : []),
-      ...(dialing
+      ...(dialing && !dialingDefault
         ? // The opt-in call mode (?mode=just-call-stomp) stays off: its call page has no stamped
           // name in the runtime, and the mode's word would be in the frame's address.
           [
@@ -80,11 +92,12 @@ export function patches({
       // the UI registers the service worker itself (since e5f74c5), by the package's file name,
       // and later by STOMP_ASSETS' (which frame.js sets, so either way it is this build's name)
       [
+        // (with the profile's worker after it, 623ea88)
         [
-          "`${DIRECTORY}serviceWorker.js`",
-          "`${DIRECTORY}${assetName('serviceWorker')}`",
+          "${DIRECTORY}serviceWorker.js",
+          "${DIRECTORY}${assetName('serviceWorker')}",
         ],
-        `\`\${DIRECTORY}${runtime.assets.serviceWorker}\``,
+        `\${DIRECTORY}${runtime.assets.serviceWorker}`,
       ],
       [
         // the transport's directory became CFG.transports' (transportPath) in e5f74c5
@@ -148,6 +161,21 @@ export function patches({
     // other served file, so they are copied and stamped as they are; index.html's tags below
     // point at the stamped names.
     "pm/theme.js": [],
+    // The profile (globalThis.PMProfile, loaded in the head before theme.js). SystemYA has no
+    // Tor (no relay, no /tor-client/ route or tor-js): the page is always in the normal
+    // profile, so a saved stomp-demo:tor or a ?tor never asks for Tor mode.
+    ...(profile
+      ? {
+          "pm/profile.js": tor
+            ? [
+                [
+                  "const tor = query.has('tor')\n\t\t? query.get('tor') !== '0'\n\t\t: query.has('notor')\n\t\t\t? false\n\t\t\t: saved;",
+                  "const tor = false;",
+                ],
+              ]
+            : [],
+        }
+      : {}),
     "pm/extensions-page.js": [],
     "pm/extensions-page.css": [],
     "index.html": [
@@ -206,6 +234,15 @@ export function patches({
         '<link rel="stylesheet" href="/pm/extensions-page.css" />',
         `<link rel="stylesheet" href="${at("pm/extensions-page.css")}" />`,
       ],
+      // the profile (globalThis.PMProfile), in the head before theme.js
+      ...(profile
+        ? [
+            [
+              '<script src="/pm/profile.js"></script>',
+              `<script src="${at("pm/profile.js")}"></script>`,
+            ],
+          ]
+        : []),
       // the theme reader (globalThis.PMTheme), in the head before body parse
       [
         '<script src="/pm/theme.js"></script>',
@@ -396,6 +433,10 @@ export async function uiFeatures(source) {
     torState: indexHtml.includes('id="torState"'),
     // the opt-in call mode (807f0ac)
     dialing: mainJs.includes("just-call-stomp"),
+    // dialing as the default, where the browser can (the call mode's DIALING_WANTED, 623ea88)
+    dialingDefault: mainJs.includes("const DIALING_WANTED ="),
+    // the profile, Tor mode's apart from the normal one's (pm/profile.js, 623ea88)
+    profile: existsSync(join(source, "pm/profile.js")),
     // Download, the single-file offline.html (b9994a9)
     offline: indexHtml.includes('id="offlineDownload"'),
     // The built-in themes SystemYA's light and dark show as (src/systemya/ui-theme.ts):
@@ -433,6 +474,7 @@ const RENAMED = {
   "pm/main.js": "ma.js",
   "pm/main.css": "ma.css",
   "pm/theme.js": "th.js",
+  "pm/profile.js": "pf.js",
   "pm/extensions-page.js": "ep.js",
   "pm/extensions-page.css": "ep.css",
   "frame.js": "sy.js",
