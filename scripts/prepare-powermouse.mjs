@@ -26,6 +26,9 @@ export function patches({
   names,
   upstreamOmnibox = false,
   tor = false,
+  torClient = false,
+  torDirectory = null,
+  torFiles = null,
   profile = false,
   torState = false,
   appShell = false,
@@ -36,6 +39,15 @@ export function patches({
 }) {
   const at = (name) => `${ui}${files[name]}`;
   const base = "${proxyBase()}";
+  // Tor mode's in-browser client (demo/public/tor-client/, powerMouse 5a615cc and on) is
+  // vendored where the UI has it (torFiles, from preparePowerMouse): the toggle is offered, the
+  // profile reads the choice, and Tor mode's worker has a scope of its own (torDirectory). An
+  // older UI had a box for a server's Tor relay, which SystemYA does not have: it is turned off.
+  const torOff = tor && !torClient;
+  if (torClient && !(torDirectory && torFiles))
+    throw new Error(
+      "The browser UI has the Tor client: stomp-config.json needs torDirectory, and tor-js must be installed",
+    );
   return {
     "pm/main.js": [
       [
@@ -46,9 +58,24 @@ export function patches({
           "const DIRECTORY = TOR_REQUESTED ? '/stomp-tor/' : '/stomp/';",
           "const DIRECTORY = '/stomp/';",
         ],
-        `const DIRECTORY = '${directory}';`,
+        torClient
+          ? `const DIRECTORY = TOR_REQUESTED ? '${torDirectory}' : '${directory}';`
+          : `const DIRECTORY = '${directory}';`,
       ],
-      ...(tor && !profile
+      // the client's transport and its SharedWorker, bundled under this build's names
+      ...(torClient
+        ? [
+            [
+              `\`${base}/tor-client/transport.mjs\``,
+              `\`${base}${ui}${torFiles.transport}\``,
+            ],
+            [
+              `\`${base}/tor-client/shared.mjs\``,
+              `\`${base}${ui}${torFiles.shared}\``,
+            ],
+          ]
+        : []),
+      ...(torOff && !profile
         ? // SystemYA has no Tor relay: the choice is never read (a saved stomp-demo:tor or a
           // ?tor would otherwise stop the browser with "Tor relay unavailable"), and its box is
           // hidden (index.html below).
@@ -61,7 +88,7 @@ export function patches({
         : []),
       // With the profile (pm/profile.js), the choice is the profile's, which is never Tor's
       // (pm/profile.js below); main.js must still take it from there.
-      ...(tor && profile
+      ...(torOff && profile
         ? [
             [
               "const TOR_REQUESTED = PMProfile.tor;",
@@ -69,7 +96,7 @@ export function patches({
             ],
           ]
         : []),
-      ...(torState && !profile
+      ...(torState && !profile && torOff
         ? // Tor's readiness (8cbf81f) is never asked for (TOR_REQUESTED is false), and its
           // words stay the relay's (the line is gone with the in-browser Tor client)
           [
@@ -166,7 +193,7 @@ export function patches({
     // profile, so a saved stomp-demo:tor or a ?tor never asks for Tor mode.
     ...(profile
       ? {
-          "pm/profile.js": tor
+          "pm/profile.js": torOff
             ? [
                 [
                   "const tor = query.has('tor')\n\t\t? query.get('tor') !== '0'\n\t\t: query.has('notor')\n\t\t\t? false\n\t\t\t: saved;",
@@ -207,7 +234,7 @@ export function patches({
         : []),
       // SystemYA has no Tor relay (pm/main.js above): its box is not offered, and with it
       // Tor's readiness (#torState, 8cbf81f), which only Tor mode asks for.
-      ...(tor ? [['id="torLabel"', 'id="torLabel" hidden']] : []),
+      ...(torOff ? [['id="torLabel"', 'id="torLabel" hidden']] : []),
       // Download (b9994a9) saves offline.html, which pm/main.js fetches from /offline.html or
       // from STOMP_ASSETS.offline. SystemYA serves no offline.html, so the link is hidden unless
       // stomp-config.json names one as `offline` (frame.js passes it on as STOMP_ASSETS.offline).
@@ -427,6 +454,10 @@ export async function uiFeatures(source) {
     upstreamOmnibox: mainJs.includes("function loadOmnibox() {"),
     // the Tor box beside Block ads (ec02970)
     tor: indexHtml.includes('id="torLabel"'),
+    // the in-browser Tor client, its transport and SharedWorker (5a615cc)
+    torClient:
+      existsSync(join(source, "tor-client/transport.mjs")) &&
+      existsSync(join(source, "tor-client/shared.mjs")),
     // the installable app (bfda786)
     appShell: existsSync(join(source, "manifest.webmanifest")),
     // Tor's readiness beside the box (8cbf81f)
@@ -448,6 +479,64 @@ export async function uiFeatures(source) {
       dark: "dark",
     },
   };
+}
+
+/**
+ * One of the Tor client's modules (demo/public/tor-client/) as one ES module under a neutral
+ * name: tor-js's wasm-file entry inside it (the demo serves it at /tor-client/tor-js/, which a
+ * static site has not), naming arti's wasm by this build's name beside the bundle, and epoxy, for
+ * the transport, as the runtime's copy.
+ */
+async function torBundle(source, entry, { torJs, wasm, epoxy = null }) {
+  const result = await build({
+    entryPoints: [join(source, entry)],
+    bundle: true,
+    format: "esm",
+    platform: "browser",
+    target: "es2022",
+    write: false,
+    minify: true,
+    legalComments: "none",
+    // tor-js's Node branch, which a browser never takes
+    external: ["fs", "fs/promises", "net", "os", "path", "stream", "url"],
+    plugins: [
+      {
+        name: "tor-client",
+        setup(on) {
+          on.onResolve(
+            { filter: /\/tor-js\/entryPoints\/wasm-file\/index\.js$/ },
+            () => ({ path: join(torJs, "entryPoints/wasm-file/index.js") }),
+          );
+          on.onLoad(
+            {
+              filter:
+                /tor-js[\\/]dist[\\/]entryPoints[\\/]wasm-file[\\/]index\.js$/,
+            },
+            async ({ path }) => {
+              let text = await readFile(path, "utf8");
+              for (const [from, times] of [
+                ['"../../tor_js_bg.wasm"', 2],
+                ['"tor_js_bg.wasm"', 1],
+              ]) {
+                const count = text.split(from).length - 1;
+                if (count !== times)
+                  throw new Error(
+                    `tor-js names ${from} ${count} times, not ${times}: update torBundle in scripts/prepare-powermouse.mjs`,
+                  );
+                text = text.split(from).join(JSON.stringify(`./${wasm}`));
+              }
+              return { contents: text, loader: "js" };
+            },
+          );
+          on.onResolve({ filter: /^\.\.\/epoxy\/index\.mjs$/ }, () => {
+            if (!epoxy) throw new Error(`${entry} imports epoxy`);
+            return { path: epoxy, external: true };
+          });
+        },
+      },
+    ],
+  });
+  return result.outputFiles[0].text;
 }
 
 /** Served as they are (images); they keep their names. */
@@ -489,6 +578,7 @@ export async function preparePowerMouse({
     "node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff2",
   ),
   frameScript = resolve("src/systemya/proxy-frame.js"),
+  torJs = resolve("node_modules/tor-js/dist"),
   suggestScript = resolve("src/systemya/omni/ui.ts"),
   destination,
 }) {
@@ -510,6 +600,15 @@ export async function preparePowerMouse({
     );
   if (config.offline != null && typeof config.offline !== "string")
     throw new Error("stomp-config.json: offline must be a URL or a file name");
+  const torClient =
+    features.torClient && existsSync(join(torJs, "tor_js_bg.wasm"));
+  const torFiles = torClient
+    ? {
+        transport: stamped("ky.js", stamp),
+        shared: stamped("kz.js", stamp),
+        wasm: stamped("kw.wasm", stamp),
+      }
+    : null;
   const table = patches({
     directory,
     ui,
@@ -517,6 +616,9 @@ export async function preparePowerMouse({
     runtime,
     names,
     ...features,
+    torClient,
+    torDirectory: runtime.torDirectory ?? null,
+    torFiles,
     offlineFile: config.offline || null,
   });
 
@@ -547,6 +649,8 @@ export async function preparePowerMouse({
           webTransport: config.webTransport,
           echDns: "https://cloudflare-dns.com/dns-query",
           shieldsDefaults: true,
+          // Tor mode's in-browser client, over the same public relay (torBundle below)
+          ...(torClient && { torClient: true }),
         },
       }),
     ) +
@@ -587,6 +691,24 @@ export async function preparePowerMouse({
     else if (name.endsWith(".html"))
       out.set(name, text.replace(/<!--[\s\S]*?-->\s*/g, ""));
   }
+  if (torClient) {
+    out.set(
+      torFiles.transport,
+      await torBundle(source, "tor-client/transport.mjs", {
+        torJs,
+        wasm: torFiles.wasm,
+        epoxy: `${directory}${runtime.transport.epoxy}`,
+      }),
+    );
+    out.set(
+      torFiles.shared,
+      await torBundle(source, "tor-client/shared.mjs", {
+        torJs,
+        wasm: torFiles.wasm,
+      }),
+    );
+    out.set(torFiles.wasm, await readFile(join(torJs, "tor_js_bg.wasm")));
+  }
   for (const name of ASSETS)
     out.set(name.replace(/^pm\//, ""), await readFile(join(source, name)));
   for (const entry of await readdir(join(source, "pm/icons")))
@@ -599,6 +721,7 @@ export async function preparePowerMouse({
   const served = new Set([
     ...[...out.keys(), ...FORMER].map((name) => `${ui}${name}`),
     ...runtime.files.map((name) => `${directory}${name}`),
+    ...(runtime.torFiles ?? []).map((name) => `${runtime.torDirectory}${name}`),
   ]);
   // errors name the upstream file (pm/main.js), not this build's stamped copy
   const upstream = Object.fromEntries(

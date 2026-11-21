@@ -146,6 +146,8 @@ export async function prepareStomp({
   libcurl,
   destination = resolve("public/vendor/rt"),
   directory = "/vendor/rt/",
+  torDestination = null,
+  torDirectory = null,
   stamp = mintStamp(),
 } = {}) {
   if (!source) {
@@ -277,6 +279,13 @@ export async function prepareStomp({
     files.set(to, contents);
   }
   await syncDirectory(destination, files);
+  // Tor mode's service worker scope (stomp-config.json torDirectory): the UI's Tor profile
+  // registers its worker there, apart from the normal one's, as powerMouse's /stomp-tor/. The
+  // worker and what it serves under its scope (the files the controller names by its assets)
+  // are copied there too; the transports and the page's scripts stay in the one directory.
+  const scoped = new Set(Object.values(assets));
+  const torFiles = new Map([...files].filter(([to]) => scoped.has(to)));
+  if (torDestination) await syncDirectory(torDestination, torFiles);
 
   let version = null;
   try {
@@ -295,6 +304,10 @@ export async function prepareStomp({
     page,
     transport,
     files: [...files.keys()],
+    ...(torDestination && {
+      torDirectory,
+      torFiles: [...torFiles.keys()],
+    }),
   };
 }
 
@@ -307,9 +320,14 @@ if (
   );
   const stamp = mintStamp();
   const names = mintHelperNames();
+  const folder = (path) => resolve("public", path.replace(/^\/|\/$/g, ""));
   const runtime = await prepareStomp({
     directory: config.directory,
-    destination: resolve("public", config.directory.replace(/^\/|\/$/g, "")),
+    destination: folder(config.directory),
+    ...(config.torDirectory && {
+      torDirectory: config.torDirectory,
+      torDestination: folder(config.torDirectory),
+    }),
     stamp,
   });
   const ui = await preparePowerMouse({ runtime, names, config });

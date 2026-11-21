@@ -1,5 +1,6 @@
 {
   "directory": "/vendor/rt/",
+  "torDirectory": "/vendor/rs/",
   "ui": "/ui/",
   "wisp": "wss://holywisp.fracit.al/",
   "webTransport": true,

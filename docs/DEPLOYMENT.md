@@ -156,10 +156,9 @@ copy leaves them out where the UI has them (`uiFeatures()` in
 `prepare-powermouse.mjs`): the installable app (its manifest link, the
 `theme-color` meta and the Install menu item; `manifest.webmanifest`,
 `app-worker.js` and the app icons are not copied, so the UI never registers
-the app worker), the Tor box (SystemYA has no Tor relay, no `/tor-client/` route and no
-tor-js, so the box is hidden and a saved Tor choice is not read, nor Tor's
-readiness asked for: with the UI's profile, `pm/profile.js`, the page is
-always in the normal profile), the opt-in call mode of a UI from before
+the app worker), the Tor box of a UI from before the in-browser Tor client (it was a
+server's Tor relay, which SystemYA has not: the box is hidden there and a saved Tor choice is
+not read), the opt-in call mode of a UI from before
 dialing was the default (`?mode=just-call-stomp`, which stays off there),
 vibeOS (left out: the UI loads it only where its config names a directory
 for it, and SystemYA's names none) and Download, the home page's button that saves the UI as one `offline.html`. SystemYA serves
@@ -168,7 +167,24 @@ no `offline.html`, so Download is hidden unless `offline` in
 answer with CORS, as `https://stomp.fracit.al/offline.html` does) or a file
 name under the runtime's directory. `proxy-frame.js` hands it to the UI as
 `STOMP_ASSETS.offline`, and the saved copy carries the page's own wisp
-relay. The UI keeps its own frame's
+relay.
+
+Tor mode is the UI's in-browser Tor client (powerMouse `demo/public/tor-client/`, arti
+compiled to wasm by tor-js), which needs no server: the browser builds the circuits and the
+public relay above carries only TCP to Tor relays. `tor-js` is a devDependency pinned to the
+Fracital build powerMouse pins (`github:Fracital/tor-js#<commit>`; keep the two the same).
+`prepare-powermouse.mjs` bundles the client's transport and its SharedWorker, each with
+tor-js's `wasm-file` entry inside, into `/ui/ky.<stamp>.js` and `/ui/kz.<stamp>.js`, beside
+arti's wasm as `/ui/kw.<stamp>.wasm` (the bundles name it so, relative to themselves), points
+the UI's Tor descriptor at them and sets `torClient` in the UI's config, so the toggle is
+offered. Tor mode is a profile of its own and its service worker has a scope of its own, as
+powerMouse's `/stomp-tor/`: `torDirectory` in `stomp-config.json` (`/vendor/rs/`), where
+`prepare-stomp.mjs` copies the runtime's scoped files (the worker and what the controller
+names by its assets, 8.8 MB) again; the transports and the page's scripts stay in
+`/vendor/rt/`. No served name, frame address or tab address has the word: the transport
+worker's script address carries the profile's `profile=tor`, as it does on powerMouse.
+
+The UI keeps its own frame's
 address as `/ui/ix.<stamp>.html?<token>#<route>`; the token is the UI's,
 never written to the page's address, which stays `/?2#<route>`. SystemYA's
 light and dark show in the UI as its SystemYA Light and Dark themes

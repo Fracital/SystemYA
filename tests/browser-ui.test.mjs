@@ -283,6 +283,8 @@ test(
       const runtime = await prepareStomp({
         ...inputs,
         destination: join(dir, "public/vendor/rt"),
+        torDirectory: config.torDirectory,
+        torDestination: join(dir, "public/vendor/rs"),
       });
       const names = mintHelperNames();
       const ui = await preparePowerMouse({
@@ -312,8 +314,45 @@ test(
       );
       const js = await readFile(join(out, `ma.${runtime.stamp}.js`), "utf8");
       // (the minifier joins it to the consts before it once it follows TOR_REQUESTED)
-      assert.match(js, /(?:const |,)DIRECTORY="\/vendor\/rt\/"/);
-      // no Tor-mode directory (the Tor client's channel name, stomp-tor-client:, names none)
+      const features = await uiFeatures(fileURLToPath(demo));
+      if (features.torClient) {
+        // Tor mode's worker has a scope of its own, with the runtime's scoped files in it
+        assert.match(
+          js,
+          /(?:const |,)DIRECTORY=TOR_REQUESTED\?"\/vendor\/rs\/":"\/vendor\/rt\/"/,
+        );
+        assert.deepEqual(
+          (await readdir(join(dir, "public/vendor/rs"))).sort(),
+          [...runtime.torFiles].sort(),
+        );
+        assert.ok(runtime.torFiles.includes(runtime.assets.serviceWorker));
+        // the Tor client's transport, SharedWorker and wasm, under this build's names
+        const tor = ["ky", "kz", "kw"].map((prefix) =>
+          ui.files.find((name) =>
+            new RegExp(`^${prefix}\\.${runtime.stamp}\\.(?:js|wasm)$`).test(
+              name,
+            ),
+          ),
+        );
+        assert.ok(tor.every(Boolean), JSON.stringify(ui.files));
+        assert.ok(js.includes(`/ui/${tor[0]}`) && js.includes(`/ui/${tor[1]}`));
+        assert.doesNotMatch(js, /\/tor-client\//);
+        const transport = await readFile(join(out, tor[0]), "utf8");
+        assert.ok(transport.includes(`/vendor/rt/${runtime.transport.epoxy}`));
+        for (const bundle of [
+          transport,
+          await readFile(join(out, tor[1]), "utf8"),
+        ]) {
+          assert.ok(bundle.includes(`./${tor[2]}`));
+          assert.doesNotMatch(bundle, /tor_js_bg\.wasm/);
+        }
+        assert.match(
+          await readFile(join(out, `sy.${runtime.stamp}.js`), "utf8"),
+          /torClient:(?:!0|true)/,
+        );
+      } else assert.match(js, /(?:const |,)DIRECTORY="\/vendor\/rt\/"/);
+      // no Tor-mode directory of the demo's (the Tor client's channel name, stomp-tor-client:,
+      // names none)
       assert.doesNotMatch(js, /\/stomp-tor\//);
       assert.match(js, /\/vendor\/rt\/ln\.[0-9a-f]{8}\.js/);
       // frame.js calls this global of the UI's script, so the copy keeps its name
@@ -372,12 +411,36 @@ test(
         assets: { serviceWorker: "sw.x.js", omnibox: "ob.x.js" },
       },
       names: { error: "$abcdef" },
+      torDirectory: "/vendor/rs/",
+      torFiles: { transport: "ky.x.js", shared: "kz.x.js", wasm: "kw.x.wasm" },
     });
     const js = applyPatches("pm/main.js", mainJs, table["pm/main.js"]);
     const html = applyPatches("index.html", indexHtml, table["index.html"]);
-    assert.match(js, /const DIRECTORY = '\/vendor\/rt\/';/);
-    // no Tor relay: the choice is never read and its box is not offered
-    if (features.tor) {
+    if (features.torClient) {
+      // Tor mode: its own scope, the client's files under this build's names, the box offered
+      // and the choice read
+      assert.match(
+        js,
+        /const DIRECTORY = TOR_REQUESTED \? '\/vendor\/rs\/' : '\/vendor\/rt\/';/,
+      );
+      assert.ok(js.includes("`${proxyBase()}/ui/ky.x.js`"));
+      assert.ok(js.includes("`${proxyBase()}/ui/kz.x.js`"));
+      assert.doesNotMatch(js, /\/tor-client\//);
+      assert.match(js, /const TOR_REQUESTED = PMProfile\.tor;/);
+      assert.doesNotMatch(html, /id="torLabel" hidden/);
+      if (features.profile)
+        assert.match(
+          applyPatches(
+            "pm/profile.js",
+            await readFile(new URL("pm/profile.js", demo), "utf8"),
+            table["pm/profile.js"],
+          ),
+          /query\.has\('tor'\)/,
+        );
+    } else assert.match(js, /const DIRECTORY = '\/vendor\/rt\/';/);
+    // an older UI's box for a server's Tor relay, which SystemYA has not: the choice is never
+    // read and its box is not offered
+    if (features.tor && !features.torClient) {
       if (features.profile) {
         // the choice is the profile's (pm/profile.js), which is never Tor's
         assert.match(js, /const TOR_REQUESTED = PMProfile\.tor;/);
@@ -422,6 +485,12 @@ test(
             assets: { serviceWorker: "sw.x.js", omnibox: "ob.x.js" },
           },
           names: { error: "$abcdef" },
+          torDirectory: "/vendor/rs/",
+          torFiles: {
+            transport: "ky.x.js",
+            shared: "kz.x.js",
+            wasm: "kw.x.wasm",
+          },
         })["index.html"],
       );
       assert.doesNotMatch(named, /id="offlineDownload" hidden/);
