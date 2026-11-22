@@ -149,6 +149,10 @@ The copy changes only fixed strings: the runtime's paths, the transports
 (served as `.js`, because the edge serves `.mjs` as a download), the title,
 the branding and the version line. Each replacement must match its stated
 count, so an upstream change that moves one stops the build. The rewrites of
+the homepage Settings and browser menu's `Proxy` submenu also turn it into
+`Connection`: its HTML IDs, JavaScript references, CSS selectors and accessible
+label must change together. `tests/browser-ui.test.mjs` checks the complete
+mapping whenever the vendored UI has that menu. The rewrites of
 the demo's folder (`'/pm/`, `"/pm/`, `url('/pm/`) may match none, because a
 reference left to that folder, or to a file the build does not serve, stops
 the build anyway. Some parts of the UI are powerMouse's own site's, and the
@@ -394,6 +398,23 @@ The local server has no `/room/`, `/cdn/` or `/api/` proxy, so chat, the games
 catalog and sign-in do not work locally. Do not replace them with fake
 client-side services. `npm run build:obfuscated` is an optional Vite
 client-chunk obfuscation build and is not part of CI.
+
+To verify an uncommitted powerMouse checkout before its next nightly, build
+powerMouse first, then run SystemYA's normal tests and build with an explicit
+local worktree path:
+
+```sh
+cd ../powermouse && npm run build
+cd ../SystemYA
+SYSTEMYA_POWERMOUSE_WORKTREE=../powermouse npm run verify
+SYSTEMYA_POWERMOUSE_WORKTREE=../powermouse npm run build
+npm run verify:static
+```
+
+This uses that checkout's runtime, epoxy/libcurl transports, Tor client and
+browser UI together. The usual build, with the variable unset, uses the pinned
+npm package and Git submodule. The override does not change those pins and
+must not be used for production deployment.
 
 ## Website2 legacy code
 

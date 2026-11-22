@@ -11,8 +11,9 @@ import {
 } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { transform } from "esbuild";
 import {
   NAME_ONLY,
   OPTIONAL,
@@ -32,7 +33,10 @@ import {
 } from "../scripts/prepare-powermouse.mjs";
 import {
   NAME_WORDS,
+  PAGE_WORDS,
   checkNeutralDist,
+  visibleAttributes,
+  visibleText,
 } from "../scripts/check-neutral-dist.mjs";
 import {
   decodeTarget,
@@ -43,7 +47,19 @@ import {
 
 const root = new URL("../", import.meta.url);
 const source = (name) => readFile(new URL(name, root), "utf8");
-const demo = new URL("vendor/powermouse/demo/public/", root);
+// A local upstream checkout can be tested before a nightly updates the
+// submodule. Ordinary runs still validate exactly the pinned source.
+const demo = process.env.SYSTEMYA_POWERMOUSE_WORKTREE
+  ? new URL(
+      "./",
+      pathToFileURL(
+        resolve(
+          process.env.SYSTEMYA_POWERMOUSE_WORKTREE,
+          "demo/public/index.html",
+        ),
+      ),
+    )
+  : new URL("vendor/powermouse/demo/public/", root);
 const haveDemo = existsSync(new URL("pm/main.js", demo));
 const config = JSON.parse(await source("src/systemya/stomp-config.json"));
 
@@ -291,6 +307,7 @@ test(
         runtime,
         names,
         config,
+        source: fileURLToPath(demo),
         destination: join(dir, "public/ui"),
       });
       const out = join(dir, "public/ui");
@@ -416,6 +433,34 @@ test(
     });
     const js = applyPatches("pm/main.js", mainJs, table["pm/main.js"]);
     const html = applyPatches("index.html", indexHtml, table["index.html"]);
+    if (features.connectionMenu) {
+      const css = applyPatches(
+        "pm/main.css",
+        await readFile(new URL("pm/main.css", demo), "utf8"),
+        table["pm/main.css"],
+      );
+      // The same renamed identifiers appear in markup, JS lookups, and CSS.
+      // The menu still opens, but never exposes the upstream Proxy label or
+      // identifiers in a page whose served content must have neutral names.
+      assert.match(html, /id="menuConnection"/);
+      assert.match(html, /id="connectionSettingsStore"/);
+      assert.match(html, /aria-label="Connection settings"/);
+      assert.match(js, /<span>Connection<\/span>/);
+      assert.match(js, /menuConnection/);
+      assert.match(css, /\.connectionMenuRow/);
+      for (const output of [html, js, css])
+        assert.doesNotMatch(
+          output,
+          /menuProxy|proxySettings|proxyMenuRow|proxyMenuControl|<span>Proxy<\/span>/,
+        );
+      assert.deepEqual(
+        visibleAttributes(html).filter((attribute) =>
+          PAGE_WORDS.test(attribute),
+        ),
+        [],
+      );
+      assert.doesNotMatch(visibleText(html), PAGE_WORDS);
+    }
     if (features.torClient) {
       // Tor mode: its own scope, the client's files under this build's names, the box offered
       // and the choice read
@@ -425,7 +470,17 @@ test(
       );
       assert.ok(js.includes("`${proxyBase()}/ui/ky.x.js`"));
       assert.ok(js.includes("`${proxyBase()}/ui/kz.x.js`"));
-      assert.doesNotMatch(js, /\/tor-client\//);
+      // Comments can cite the upstream folder, but the served JS must never
+      // load it. preparePowerMouse removes comments through this transform.
+      const servedJs = (
+        await transform(js, {
+          loader: "js",
+          minifyWhitespace: true,
+          minifySyntax: true,
+          legalComments: "none",
+        })
+      ).code;
+      assert.doesNotMatch(servedJs, /\/tor-client\//);
       assert.match(js, /const TOR_REQUESTED = PMProfile\.tor;/);
       assert.doesNotMatch(html, /id="torLabel" hidden/);
       if (features.profile)

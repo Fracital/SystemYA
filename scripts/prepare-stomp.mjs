@@ -321,7 +321,23 @@ if (
   const stamp = mintStamp();
   const names = mintHelperNames();
   const folder = (path) => resolve("public", path.replace(/^\/|\/$/g, ""));
+  // Test uncommitted powerMouse changes with their own runtime, transports
+  // and browser UI. Without this explicit local override, both remain pinned.
+  const local = process.env.SYSTEMYA_POWERMOUSE_WORKTREE
+    ? resolve(process.env.SYSTEMYA_POWERMOUSE_WORKTREE)
+    : null;
   const runtime = await prepareStomp({
+    ...(local && {
+      source: resolve(local, "dist"),
+      epoxy: resolve(
+        local,
+        "node_modules/@mercuryworkshop/epoxy-transport/dist",
+      ),
+      libcurl: resolve(
+        local,
+        "node_modules/@mercuryworkshop/libcurl-transport/dist/index.mjs",
+      ),
+    }),
     directory: config.directory,
     destination: folder(config.directory),
     ...(config.torDirectory && {
@@ -330,7 +346,15 @@ if (
     }),
     stamp,
   });
-  const ui = await preparePowerMouse({ runtime, names, config });
+  const ui = await preparePowerMouse({
+    runtime,
+    names,
+    config,
+    ...(local && {
+      source: resolve(local, "demo/public"),
+      torJs: resolve(local, "node_modules/tor-js/dist"),
+    }),
+  });
   // What the pages need to know about this build (stomp.ts, proxy.ts). Generated, gitignored.
   const build = {
     stamp,

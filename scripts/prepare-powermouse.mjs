@@ -7,6 +7,26 @@ import { routeHref } from "../src/systemya/routes.ts";
 import { mintStamp, stamped, syncDirectory } from "./prepare-stomp.mjs";
 
 /**
+ * Identifiers in the powerMouse Proxy submenu must use neutral served names in
+ * SystemYA. Rename them in the HTML, JS and CSS together so every label,
+ * selector and getElementById still refers to the same element.
+ */
+const CONNECTION_IDENTIFIERS = [
+  ["proxySettingsStore", "connectionSettingsStore"],
+  ["proxySettings", "connectionSettings"],
+  ["proxyMenuControls", "connectionMenuControls"],
+  ["proxyMenuControl", "connectionMenuControl"],
+  ["proxyMenuRow", "connectionMenuRow"],
+  ["menuProxy", "menuConnection"],
+];
+const connectionPatches = (required = false) =>
+  CONNECTION_IDENTIFIERS.map(([from, to]) => [
+    from,
+    to,
+    required ? "all" : "any",
+  ]);
+
+/**
  * The browser UI of /app/: STomp's demo host (github.com/Fracital/powerMouse demo/public, the
  * vendor/powermouse submodule), copied into the UI directory of src/systemya/stomp-config.json.
  *
@@ -36,6 +56,7 @@ export function patches({
   dialingDefault = false,
   offline = false,
   offlineFile = null,
+  connectionMenu = false,
 }) {
   const at = (name) => `${ui}${files[name]}`;
   const base = "${proxyBase()}";
@@ -175,6 +196,12 @@ export function patches({
               "function recordUrl(tab) {\n\tconst url = normalizeUrl(tab.frame.url);\n\tif (!url) return;\n\twindow.systemyaVisit?.(tab, url);\n",
             ],
           ]),
+      ...(connectionMenu
+        ? [
+            ...connectionPatches(),
+            ["<span>Proxy</span>", "<span>Connection</span>", 1],
+          ]
+        : []),
     ],
     "pm/main.css": [
       [
@@ -182,6 +209,7 @@ export function patches({
         `url('${ui}fonts/montserrat-latin-400-normal.woff2')`,
       ],
       ["url('/pm/", `url('${ui}`, "any"],
+      ...(connectionMenu ? connectionPatches() : []),
     ],
     // The theme reader (globalThis.PMTheme, loaded in the head before body parse) and the
     // Extensions page (its script and stylesheet, loaded before pm/main.js). They name no
@@ -206,6 +234,16 @@ export function patches({
     "pm/extensions-page.js": [],
     "pm/extensions-page.css": [],
     "index.html": [
+      ...(connectionMenu
+        ? [
+            ...connectionPatches(true),
+            [
+              'aria-label="Proxy settings"',
+              'aria-label="Connection settings"',
+              1,
+            ],
+          ]
+        : []),
       ["<title>powerMouse</title>", "<title>SystemYA</title>"],
       ['\t\t<meta name="description" content="STomp web proxy demo" />\n', ""],
       [
@@ -470,6 +508,8 @@ export async function uiFeatures(source) {
     profile: existsSync(join(source, "pm/profile.js")),
     // Download, the single-file offline.html (b9994a9)
     offline: indexHtml.includes('id="offlineDownload"'),
+    // New home Settings/hamburger submenu, renamed for neutral served markup.
+    connectionMenu: indexHtml.includes('id="menuProxy"'),
     // The built-in themes SystemYA's light and dark show as (src/systemya/ui-theme.ts):
     // SystemYA Light (7813c5a; the black home page with white bars), else Light.
     themes: {
