@@ -75,10 +75,16 @@ function initSystemYA(): void {
     ?.addEventListener("click", () => {
       nav.dataset.search = "0";
     });
+  // A switch fades the shell's colours (shell.css, #root[data-theme-fade]) in step with the
+  // browser UI's bars, which fade on powerMouse's universal 0.2s transition.
+  let fadeTimer: ReturnType<typeof setTimeout> | undefined;
   nav
     .querySelector<HTMLButtonElement>("button.lightswitch")
     ?.addEventListener("click", () => {
       const theme = root.dataset.theme === "light" ? "dark" : "light";
+      root.dataset.themeFade = "1";
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => delete root.dataset.themeFade, 250);
       root.dataset.theme = theme;
       try {
         localStorage.setItem("systemya-theme", theme);

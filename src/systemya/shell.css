@@ -30,6 +30,20 @@ nav > .account > svg {
   width: 24px;
 }
 
+/* Light/dark switch (interactions.ts sets data-theme-fade for 250ms): the shell's colours ease
+   over 0.2s, as powerMouse's universal transition fades the browser UI's bars at the same time. */
+#root[data-theme-fade="1"],
+#root[data-theme-fade="1"] *,
+#root[data-theme-fade="1"] *::before,
+#root[data-theme-fade="1"] *::after {
+  transition:
+    background-color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
+    color 0.2s ease-in-out,
+    fill 0.2s ease-in-out,
+    stroke 0.2s ease-in-out;
+}
+
 /* main.css removes every outline (*{outline:none}); give keyboard users one back in the navbar. */
 nav a:focus-visible,
 nav button:focus-visible,
