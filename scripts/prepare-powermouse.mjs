@@ -209,6 +209,13 @@ export function patches({
         `url('${ui}fonts/montserrat-latin-400-normal.woff2')`,
       ],
       ["url('/pm/", `url('${ui}`, "any"],
+      // The navigation bar's glyphs ease their colour with the bar's background (the
+      // universal 0.2s transition) when SystemYA switches light and dark, instead of
+      // switching at once over a bar still fading. The press highlight stays instant.
+      [
+        "\tcolor: var(--pm-navbar-icon);\n\tcursor: pointer;\n\ttransition: none;\n",
+        "\tcolor: var(--pm-navbar-icon);\n\tcursor: pointer;\n\ttransition: color 0.2s ease-in-out;\n",
+      ],
       ...(connectionMenu ? connectionPatches() : []),
     ],
     // The theme reader (globalThis.PMTheme, loaded in the head before body parse) and the

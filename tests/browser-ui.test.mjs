@@ -433,12 +433,14 @@ test(
     });
     const js = applyPatches("pm/main.js", mainJs, table["pm/main.js"]);
     const html = applyPatches("index.html", indexHtml, table["index.html"]);
+    const css = applyPatches(
+      "pm/main.css",
+      await readFile(new URL("pm/main.css", demo), "utf8"),
+      table["pm/main.css"],
+    );
+    // the navigation bar's glyphs fade with its background on a theme switch
+    assert.match(css, /\.navbtn \{[^}]*transition: color 0\.2s ease-in-out;/);
     if (features.connectionMenu) {
-      const css = applyPatches(
-        "pm/main.css",
-        await readFile(new URL("pm/main.css", demo), "utf8"),
-        table["pm/main.css"],
-      );
       // The same renamed identifiers appear in markup, JS lookups, and CSS.
       // The menu still opens, but never exposes the upstream Proxy label or
       // identifiers in a page whose served content must have neutral names.
