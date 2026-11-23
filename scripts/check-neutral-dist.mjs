@@ -45,6 +45,13 @@ export function checkNeutralDist(dir) {
     }
   };
   walk(dir);
+  // Astro's build output is named by its 8-character hash alone (astro.config.mjs), never after
+  // the module or page it came from
+  const built = join(dir, "_astro");
+  if (existsSync(built))
+    for (const name of readdirSync(built, { recursive: true }))
+      if (!/^[\w-]{8}\.[a-z0-9]+$/.test(String(name)))
+        problems.push(`not named by hash: _astro/${name}`);
   if (existsSync(join(dir, "proxy")))
     problems.push("proxy/ is built; the page is /app/");
   const pages = [join(dir, "app/index.html")];

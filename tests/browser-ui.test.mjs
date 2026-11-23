@@ -739,12 +739,25 @@ test("the neutral-name check catches package names, /proxy/ and plain words", as
       '<title>SystemYA</title><a id="x" title="Stomp">powerMouse</a>',
     );
     await writeFile(join(dir, "ui/epoxy.js"), "");
+    await mkdir(join(dir, "_astro"), { recursive: true });
+    await writeFile(
+      join(
+        dir,
+        "_astro/SystemYALayout.astro_astro_type_script_index_0_lang.BrnjGNXY.js",
+      ),
+      "",
+    );
+    await writeFile(join(dir, "_astro/Layout.pYxChOUG.css"), "");
+    await writeFile(join(dir, "_astro/C-lHTSFU.js"), "");
     await writeFile(
       join(dir, "index.html"),
       '<a href="/proxy/"><span>Proxy</span></a>',
     );
     const problems = checkNeutralDist(dir).join("\n");
     assert.match(problems, /named after it: ui\/epoxy\.js/);
+    assert.match(problems, /not named by hash: _astro\/SystemYALayout\.astro/);
+    assert.match(problems, /not named by hash: _astro\/Layout\.pYxChOUG\.css/);
+    assert.doesNotMatch(problems, /C-lHTSFU/);
     assert.match(problems, /proxy\/ is built/);
     assert.match(problems, /ui\/ix\.1\.html says powerMouse/);
     assert.match(problems, /title="Stomp"/);

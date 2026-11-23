@@ -51,12 +51,25 @@ export default defineConfig({
   vite: {
     server: { proxy: edgeProxy },
     preview: { proxy: edgeProxy },
-    // Shared browser chunks are named by hash only, so no served file name says what a module
-    // does (stomp-oauth.ts would otherwise ship as stomp-oauth.<hash>.js).
+    // A page's stylesheet is emitted by the prerender build, which names assets from here.
+    build: {
+      rolldownOptions: {
+        output: { assetFileNames: "_astro/[hash][extname]" },
+      },
+    },
+    // Every built browser file is named by hash only, so no served file name says what it does:
+    // a page script would otherwise ship as SystemYALayout.astro_astro_type_script_index_0_lang
+    // .<hash>.js, a shared chunk as stomp-oauth.<hash>.js, a stylesheet after its page.
     environments: {
       client: {
         build: {
-          rolldownOptions: { output: { chunkFileNames: "_astro/[hash].js" } },
+          rolldownOptions: {
+            output: {
+              entryFileNames: "_astro/[hash].js",
+              chunkFileNames: "_astro/[hash].js",
+              assetFileNames: "_astro/[hash][extname]",
+            },
+          },
         },
       },
     },
