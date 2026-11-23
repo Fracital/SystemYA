@@ -249,6 +249,34 @@ page's frame, under the navbar. `<code>` is the SWF's same-origin path in the
 fragment code of `proxy-hash.ts`. Opened on its own, `/?9` moves itself into
 that frame and replaces its history entry (`src/systemya/player.ts`).
 
+## Protected build
+
+The last step of `npm run build` is `scripts/protect-dist.mjs`. It runs
+estrogen (`@sysce/estrogen`, pinned exactly, settings in `estrogen.toml`) over
+`dist/` in place: every served script, the service worker, workers and player
+included, is compiled to estrogen's bytecode VM, with one shared VM runtime.
+The step then runs the leak gate. The build fails when any of these hold:
+
+- estrogen's own dry run (`--check` with the canary list) finds a canary or a
+  script it would leave unprotected
+- a served script is not in the VM (`scripts/check-vm.mjs`)
+- a canary from `canaries.json` is in any served file, as written, in base64
+  or URL-encoded (`scripts/check-leaks.mjs`)
+- the output is no longer neutral
+
+`canaries.json` lists the strings that identify the browser page's proxy:
+STomp's globals, exports, headers and store names, the epoxy and libcurl
+transports, powerMouse, Wisp, the bare and UV names, the relay and site hosts,
+and the config keys. `npm run canaries` regenerates it from the package sources
+(`scripts/make-canaries.mjs`); rerun it after a STomp update. A canary must be
+8 characters or longer, or 5 when it holds a character base64 never uses,
+because estrogen's encrypted string pools are base64 text that could spell a
+shorter one by chance.
+
+`npm run verify:leaks [dir] [list]` and `npm run verify:vm [dir]` run the two
+checks on their own. estrogen rewrites a tree only once, so rebuild before
+protecting again.
+
 ## GitHub workflows
 
 - `.github/workflows/ci.yml` runs on pull requests and on pushes to branches

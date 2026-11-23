@@ -6,7 +6,7 @@
     "dev": "astro dev --host 127.0.0.1",
     "start": "npm run preview",
     "build:sdk": "node ./sdk/build.mjs",
-    "build": "astro check && astro build && node scripts/verify-static-dist.mjs",
+    "build": "astro check && astro build && node scripts/verify-static-dist.mjs && node scripts/protect-dist.mjs",
     "build:obfuscated": "node ./scripts/build-obfuscated.mjs",
     "preview": "astro preview --host 127.0.0.1",
     "check": "astro check",
@@ -30,6 +30,9 @@
     "build:legacy:sdk": "node ./sdk/build.mjs",
     "verify:deploy": "node --test tests/static-deploy.test.mjs",
     "verify:static": "node scripts/verify-static-dist.mjs",
+    "verify:leaks": "node scripts/check-leaks.mjs",
+    "verify:vm": "node scripts/check-vm.mjs",
+    "canaries": "node scripts/make-canaries.mjs",
     "prebuild": "npm run prepare:stomp",
     "predev": "npm run prepare:stomp"
   },
@@ -92,6 +95,7 @@
     "vite-plugin-static-copy": "^4.1.1"
   },
   "devDependencies": {
+    "@sysce/estrogen": "0.5.4",
     "husky": "^9.1.7",
     "javascript-obfuscator": "^5.4.3",
     "lint-staged": "^17.0.8",

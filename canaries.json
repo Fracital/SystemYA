@@ -1,0 +1,2292 @@
+{
+  "canaries": [
+    {
+      "value": " Epoxy",
+      "reason": "the name Epoxy as a word"
+    },
+    {
+      "value": " STOMP",
+      "reason": "the name STOMP as a word"
+    },
+    {
+      "value": " STomp",
+      "reason": "the name STomp as a word"
+    },
+    {
+      "value": " Stomp",
+      "reason": "the name Stomp as a word"
+    },
+    {
+      "value": " WISP",
+      "reason": "the name WISP as a word"
+    },
+    {
+      "value": " Wisp",
+      "reason": "the name Wisp as a word"
+    },
+    {
+      "value": " epoxy",
+      "reason": "the name epoxy as a word"
+    },
+    {
+      "value": " libcurl",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": " powerMouse",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": " stomp",
+      "reason": "the name stomp as a word"
+    },
+    {
+      "value": " wisp",
+      "reason": "the name wisp as a word"
+    },
+    {
+      "value": "\"Epoxy",
+      "reason": "the name Epoxy as a word"
+    },
+    {
+      "value": "\"STOMP",
+      "reason": "the name STOMP as a word"
+    },
+    {
+      "value": "\"STomp",
+      "reason": "the name STomp as a word"
+    },
+    {
+      "value": "\"Stomp",
+      "reason": "the name Stomp as a word"
+    },
+    {
+      "value": "\"WISP",
+      "reason": "the name WISP as a word"
+    },
+    {
+      "value": "\"Wisp",
+      "reason": "the name Wisp as a word"
+    },
+    {
+      "value": "\"epoxy",
+      "reason": "the name epoxy as a word"
+    },
+    {
+      "value": "\"libcurl",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "\"powerMouse",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": "\"stomp",
+      "reason": "the name stomp as a word"
+    },
+    {
+      "value": "\"wisp",
+      "reason": "the name wisp as a word"
+    },
+    {
+      "value": "$Epoxy",
+      "reason": "the name Epoxy as a word"
+    },
+    {
+      "value": "$STOMP",
+      "reason": "the name STOMP as a word"
+    },
+    {
+      "value": "$STomp",
+      "reason": "the name STomp as a word"
+    },
+    {
+      "value": "$Stomp",
+      "reason": "the name Stomp as a word"
+    },
+    {
+      "value": "$WISP",
+      "reason": "the name WISP as a word"
+    },
+    {
+      "value": "$Wisp",
+      "reason": "the name Wisp as a word"
+    },
+    {
+      "value": "$epoxy",
+      "reason": "the name epoxy as a word"
+    },
+    {
+      "value": "$libcurl",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "$powerMouse",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": "$scramjet",
+      "reason": "Scramjet global"
+    },
+    {
+      "value": "$scramjetController",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "$stomp",
+      "reason": "the name stomp as a word"
+    },
+    {
+      "value": "$stomp$",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "$stomp$$",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$abort",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$activated",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$apart",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$apartInit",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$blobAsk",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$blobMinted",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$blockerServe",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$call",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$called",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$clientHints",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$clientId",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$compiled",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$controllerClient",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "$stomp$controllerClose",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$controllerInit",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$controllerModules",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$cookies",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$cookiesChanged",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$cspFacts",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$cspReport",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$cspWorker",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$ext",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$extChanges",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$extensionsServe",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$frame",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectWorker.js)"
+    },
+    {
+      "value": "$stomp$frameEntry",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$frameHello",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$frameMoved",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$frameRefused",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$fresh$",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$freshframe",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$h3",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$handshakeRefused",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$hardLoaded",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$held",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$historyRun",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$hookError",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$hostGeometry",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$identityRead",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$imagesWaiting",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$initPageModules",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$initRemoteTransport",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$inlineDocument",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$jarWrites",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$keptLoad",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$legacyFSClear",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$legacyFSCleared",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$loadChannel",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$mixedContent",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$navigate",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$navigationHint",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$navigationStayed",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$navigationType",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$network",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$noscript$",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$offlineCallPage",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$offlineWorker",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$open",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$pageModules",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$partition",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$passkey",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$permission",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$permissions",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$presentations",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rewriterLib.js)"
+    },
+    {
+      "value": "$stomp$queue",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$realm",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$rewriteModules",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$rewritePort",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$rewriteReady",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rewriteWorker.js)"
+    },
+    {
+      "value": "$stomp$seen",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$shard",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$shellMarkup",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$siteFocus",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$siteHello",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$siteInit",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$siteRuns",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$srcdocClaim",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$srcdocVouch",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$standbyDeclined",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$storageEvent",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$storageLanded",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$swApi",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$swControl",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$swEvent",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$swKick",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$swPort",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$swRevive",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$swRpc",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectWorker.js)"
+    },
+    {
+      "value": "$stomp$swWake",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$tabLoad",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$transform",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectWorker.js)"
+    },
+    {
+      "value": "$stomp$transportGone",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$transportInit",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$webrtc",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rtcWorker.js)"
+    },
+    {
+      "value": "$stomp$workerBase",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$workerError",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$workerLoaded",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stomp$workerModules",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stomp$workerPartition",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "$stompBodyPort",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "$stompDemo$icon",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "$stompDemo$key",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "$stompDemo$load",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "$stompDemo$token",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "$wisp",
+      "reason": "the name wisp as a word"
+    },
+    {
+      "value": "'Epoxy",
+      "reason": "the name Epoxy as a word"
+    },
+    {
+      "value": "'STOMP",
+      "reason": "the name STOMP as a word"
+    },
+    {
+      "value": "'STomp",
+      "reason": "the name STomp as a word"
+    },
+    {
+      "value": "'Stomp",
+      "reason": "the name Stomp as a word"
+    },
+    {
+      "value": "'WISP",
+      "reason": "the name WISP as a word"
+    },
+    {
+      "value": "'Wisp",
+      "reason": "the name Wisp as a word"
+    },
+    {
+      "value": "'epoxy",
+      "reason": "the name epoxy as a word"
+    },
+    {
+      "value": "'libcurl",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "'powerMouse",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": "'stomp",
+      "reason": "the name stomp as a word"
+    },
+    {
+      "value": "'wisp",
+      "reason": "the name wisp as a word"
+    },
+    {
+      "value": "-libcurl",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "-powerMouse",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": "/api/bare",
+      "reason": "website2 bare path"
+    },
+    {
+      "value": "/api/wisp",
+      "reason": "website2 Wisp path"
+    },
+    {
+      "value": "/baremux/",
+      "reason": "bare-mux path"
+    },
+    {
+      "value": "/libcurl",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "/powerMouse",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": "/uv/service/",
+      "reason": "UV prefix"
+    },
+    {
+      "value": "/vendor/rs/",
+      "reason": "STomp Tor runtime path"
+    },
+    {
+      "value": "/vendor/rt/",
+      "reason": "STomp runtime path"
+    },
+    {
+      "value": "=libcurl",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "=powerMouse",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": ">Epoxy",
+      "reason": "the name Epoxy as a word"
+    },
+    {
+      "value": ">STOMP",
+      "reason": "the name STOMP as a word"
+    },
+    {
+      "value": ">STomp",
+      "reason": "the name STomp as a word"
+    },
+    {
+      "value": ">Stomp",
+      "reason": "the name Stomp as a word"
+    },
+    {
+      "value": ">WISP",
+      "reason": "the name WISP as a word"
+    },
+    {
+      "value": ">Wisp",
+      "reason": "the name Wisp as a word"
+    },
+    {
+      "value": ">epoxy",
+      "reason": "the name epoxy as a word"
+    },
+    {
+      "value": ">libcurl",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": ">powerMouse",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": ">stomp",
+      "reason": "the name stomp as a word"
+    },
+    {
+      "value": ">wisp",
+      "reason": "the name wisp as a word"
+    },
+    {
+      "value": "@mercuryworkshop/bare-as-module3",
+      "reason": "bare package"
+    },
+    {
+      "value": "@mercuryworkshop/bare-mux",
+      "reason": "bare-mux package"
+    },
+    {
+      "value": "@mercuryworkshop/epoxy-transport",
+      "reason": "epoxy package"
+    },
+    {
+      "value": "@mercuryworkshop/libcurl-transport",
+      "reason": "libcurl package"
+    },
+    {
+      "value": "@mercuryworkshop/scramjet",
+      "reason": "Scramjet package"
+    },
+    {
+      "value": "@sysce/stomp",
+      "reason": "STomp package"
+    },
+    {
+      "value": "@titaniumnetwork-dev/ultraviolet",
+      "reason": "UV package"
+    },
+    {
+      "value": "@tomphttp/bare-server-node",
+      "reason": "bare server package"
+    },
+    {
+      "value": "BareMuxConnection",
+      "reason": "bare-mux global"
+    },
+    {
+      "value": "Epoxy ",
+      "reason": "the name Epoxy as a word"
+    },
+    {
+      "value": "Epoxy\"",
+      "reason": "the name Epoxy as a word"
+    },
+    {
+      "value": "Epoxy$",
+      "reason": "the name Epoxy as a word"
+    },
+    {
+      "value": "Epoxy'",
+      "reason": "the name Epoxy as a word"
+    },
+    {
+      "value": "Epoxy:",
+      "reason": "the name Epoxy as a word"
+    },
+    {
+      "value": "Epoxy<",
+      "reason": "the name Epoxy as a word"
+    },
+    {
+      "value": "EpoxyClient",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "EpoxyClientFinalization",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "EpoxyClientOptions",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "EpoxyClientOptionsFinalization",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "EpoxyHandlers",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "EpoxyHandlersFinalization",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "EpoxyIoStream",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "EpoxyTransport",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "EpoxyUrlInput",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "EpoxyWebSocket",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "EpoxyWebSocketFinalization",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "EpoxyWebSocketHeadersInput",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "EpoxyWebSocketInput",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "EpoxyWispTransport",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "Fracital/STomp",
+      "reason": "STomp repository"
+    },
+    {
+      "value": "Fracital/powerMouse",
+      "reason": "powerMouse repository"
+    },
+    {
+      "value": "LibcurlClient",
+      "reason": "libcurl transport name (node_modules/@mercuryworkshop/libcurl-transport/dist/index.js)"
+    },
+    {
+      "value": "LibcurlTransport",
+      "reason": "libcurl transport name (node_modules/@mercuryworkshop/libcurl-transport/dist/index.js)"
+    },
+    {
+      "value": "OFFLINE_WISP",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "Powermouse",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.css)"
+    },
+    {
+      "value": "Powermouse-styled",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "SCRAMJET",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "STOMP ",
+      "reason": "the name STOMP as a word"
+    },
+    {
+      "value": "STOMP\"",
+      "reason": "the name STOMP as a word"
+    },
+    {
+      "value": "STOMP$",
+      "reason": "the name STOMP as a word"
+    },
+    {
+      "value": "STOMP'",
+      "reason": "the name STOMP as a word"
+    },
+    {
+      "value": "STOMP:",
+      "reason": "the name STOMP as a word"
+    },
+    {
+      "value": "STOMP<",
+      "reason": "the name STOMP as a word"
+    },
+    {
+      "value": "STOMP_ADBLOCK",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "STOMP_ASSETS",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "STOMP_CONFIG",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/index.html)"
+    },
+    {
+      "value": "STOMP_DEFAULT_THEMES",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "STOMP_DEV",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/dev.js)"
+    },
+    {
+      "value": "STOMP_DIALING",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "STOMP_DIAL_DIRECTORY",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "STOMP_ECH_DNS",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "STOMP_HTTP3",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "STOMP_OFFLINE",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "STOMP_PROXY_ORIGIN",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "STOMP_SHIELDS_DEFAULTS",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "STOMP_SITE_POOL",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "STOMP_SLOT_PORTS",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "STOMP_TOR_CLIENT",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "STOMP_WISP_URL",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "STOMP_WISP_WEBTRANSPORT",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "STomp ",
+      "reason": "the name STomp as a word"
+    },
+    {
+      "value": "STomp\"",
+      "reason": "the name STomp as a word"
+    },
+    {
+      "value": "STomp$",
+      "reason": "the name STomp as a word"
+    },
+    {
+      "value": "STomp'",
+      "reason": "the name STomp as a word"
+    },
+    {
+      "value": "STomp:",
+      "reason": "the name STomp as a word"
+    },
+    {
+      "value": "STomp<",
+      "reason": "the name STomp as a word"
+    },
+    {
+      "value": "STomp_could_not_rewrite_this_script",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectWorker.js)"
+    },
+    {
+      "value": "Scramjet",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "ScramjetClient",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "ScramjetController",
+      "reason": "Scramjet global"
+    },
+    {
+      "value": "ScramjetFetchHandler",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "ScramjetFetchTrackedClient",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "ScramjetFrame",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "ScramjetHeaders",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "Stomp ",
+      "reason": "the name Stomp as a word"
+    },
+    {
+      "value": "Stomp\"",
+      "reason": "the name Stomp as a word"
+    },
+    {
+      "value": "Stomp$",
+      "reason": "the name Stomp as a word"
+    },
+    {
+      "value": "Stomp'",
+      "reason": "the name Stomp as a word"
+    },
+    {
+      "value": "Stomp:",
+      "reason": "the name Stomp as a word"
+    },
+    {
+      "value": "Stomp<",
+      "reason": "the name Stomp as a word"
+    },
+    {
+      "value": "StompController",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "StompRemoteController",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "Ultraviolet",
+      "reason": "website2 proxy glue (src/lib/proxyAssetResponse.ts)"
+    },
+    {
+      "value": "WISP ",
+      "reason": "the name WISP as a word"
+    },
+    {
+      "value": "WISP\"",
+      "reason": "the name WISP as a word"
+    },
+    {
+      "value": "WISP$",
+      "reason": "the name WISP as a word"
+    },
+    {
+      "value": "WISP'",
+      "reason": "the name WISP as a word"
+    },
+    {
+      "value": "WISP:",
+      "reason": "the name WISP as a word"
+    },
+    {
+      "value": "WISP<",
+      "reason": "the name WISP as a word"
+    },
+    {
+      "value": "WISP_REASONS",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/tor-client/service.mjs)"
+    },
+    {
+      "value": "WISP_URL",
+      "reason": "SystemYA's proxy glue (src/systemya/stomp.ts)"
+    },
+    {
+      "value": "WebpkiWebSocketConnectFailedWispTransportInvalidWispTransportInvalidWispTranspor",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "Wisp ",
+      "reason": "the name Wisp as a word"
+    },
+    {
+      "value": "Wisp\"",
+      "reason": "the name Wisp as a word"
+    },
+    {
+      "value": "Wisp$",
+      "reason": "the name Wisp as a word"
+    },
+    {
+      "value": "Wisp'",
+      "reason": "the name Wisp as a word"
+    },
+    {
+      "value": "Wisp:",
+      "reason": "the name Wisp as a word"
+    },
+    {
+      "value": "Wisp<",
+      "reason": "the name Wisp as a word"
+    },
+    {
+      "value": "WispCloseReason",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "WispConnection",
+      "reason": "libcurl transport name (node_modules/@mercuryworkshop/libcurl-transport/dist/index.js)"
+    },
+    {
+      "value": "WispStream",
+      "reason": "libcurl transport name (node_modules/@mercuryworkshop/libcurl-transport/dist/index.js)"
+    },
+    {
+      "value": "WispVersion",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "WispWebSocket",
+      "reason": "libcurl transport name (node_modules/@mercuryworkshop/libcurl-transport/dist/index.js)"
+    },
+    {
+      "value": "_EpoxyClient",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "_EpoxyWebSocket",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "__scramjet_controller",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "__scramjet_controller_channel",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "__stompActivation",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "__stompDeferred",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "__stompDev",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/dev.js)"
+    },
+    {
+      "value": "__stompLibApi",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rewriterLib.js)"
+    },
+    {
+      "value": "__stompPart",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rewriterLib.js)"
+    },
+    {
+      "value": "__stompParts",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "__stompPasskeys",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "__stompRealm",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rewriterLib.js)"
+    },
+    {
+      "value": "__stompRewriterLight",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "__stompRtcOut",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rewriterLib.js)"
+    },
+    {
+      "value": "__stompRtcSnap",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rewriterLib.js)"
+    },
+    {
+      "value": "__stompShared",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rewriterLib.js)"
+    },
+    {
+      "value": "__stompSwParts",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "__uv$config",
+      "reason": "UV global"
+    },
+    {
+      "value": "__wbg_epoxyclient_free",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_epoxyclientoptions_free",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_epoxyhandlers_free",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_epoxywebsocket_free",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_epoxywebsocket_new",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyclient_buffer_size",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyclient_redirect_limit",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyclient_user_agent",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyclientoptions_buffer_size",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyclientoptions_disable_certificate_validation",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyclientoptions_ech_resolver",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyclientoptions_header_limit",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyclientoptions_pem_files",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyclientoptions_redirect_limit",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyclientoptions_title_case_headers",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyclientoptions_udp_extension_required",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyclientoptions_user_agent",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyclientoptions_websocket_protocols",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyclientoptions_wisp_v2",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyclientoptions_ws_title_case_headers",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyhandlers_onclose",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyhandlers_onerror",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyhandlers_onmessage",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_get_epoxyhandlers_onopen",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyclient_buffer_size",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyclient_redirect_limit",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyclient_user_agent",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyclientoptions_buffer_size",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyclientoptions_disable_certificate_validation",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyclientoptions_ech_resolver",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyclientoptions_header_limit",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyclientoptions_pem_files",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyclientoptions_redirect_limit",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyclientoptions_title_case_headers",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyclientoptions_udp_extension_required",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyclientoptions_user_agent",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyclientoptions_websocket_protocols",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyclientoptions_wisp_v2",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyclientoptions_ws_title_case_headers",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyhandlers_onclose",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyhandlers_onerror",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyhandlers_onmessage",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "__wbg_set_epoxyhandlers_onopen",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "_libcurl",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "_libcurl_verbose",
+      "reason": "libcurl transport name (node_modules/@mercuryworkshop/libcurl-transport/dist/index.js)"
+    },
+    {
+      "value": "_powerMouse",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": "_wisp_connections",
+      "reason": "libcurl transport name (node_modules/@mercuryworkshop/libcurl-transport/dist/index.js)"
+    },
+    {
+      "value": "abulxt-wisp",
+      "reason": "SystemYA's proxy glue (src/fracital/seal-codec.ts)"
+    },
+    {
+      "value": "activeScramjetController",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "bare-mux",
+      "reason": "website2 proxy glue (src/lib/proxyAssetResponse.ts)"
+    },
+    {
+      "value": "bareServer",
+      "reason": "website2 config key"
+    },
+    {
+      "value": "baremuxIndex",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "baremuxPath",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "baremuxWorker",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "bootStomp",
+      "reason": "SystemYA's proxy glue (src/systemya/stomp.ts)"
+    },
+    {
+      "value": "bscramjet",
+      "reason": "website2 proxy glue (src/lib/proxyAssetResponse.ts)"
+    },
+    {
+      "value": "createScramjetTransport",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "defaultWisp",
+      "reason": "website2 proxy glue (src/lib/cookies.ts)"
+    },
+    {
+      "value": "directWispURL",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "epoxy ",
+      "reason": "the name epoxy as a word"
+    },
+    {
+      "value": "epoxy\"",
+      "reason": "the name epoxy as a word"
+    },
+    {
+      "value": "epoxy$",
+      "reason": "the name epoxy as a word"
+    },
+    {
+      "value": "epoxy'",
+      "reason": "the name epoxy as a word"
+    },
+    {
+      "value": "epoxy-bundled",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "epoxy-simd",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "epoxy-tls",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "epoxy-transport",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "epoxy:",
+      "reason": "the name epoxy as a word"
+    },
+    {
+      "value": "epoxy<",
+      "reason": "the name epoxy as a word"
+    },
+    {
+      "value": "epoxyFor",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/tor-client/transport.mjs)"
+    },
+    {
+      "value": "epoxyIndex",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "epoxyInfo",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "epoxyLoaded",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "epoxy_bundled_default",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "epoxy_default",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.mjs)"
+    },
+    {
+      "value": "epoxyclient_connect_tcp",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "epoxyclient_connect_tls",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "epoxyclient_connect_udp",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "epoxyclient_connect_websocket",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "epoxyclient_fetch",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "epoxyclient_new",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "epoxyclient_partition",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "epoxyclient_replace_stream_provider",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "epoxyclientoptions_new_default",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "epoxyhandlers_new",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "epoxywebsocket_close",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "epoxywebsocket_send",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "getScramjetPrefix",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "getWispUrl",
+      "reason": "website2 proxy glue (src/lib/register-sw.ts)"
+    },
+    {
+      "value": "github.com/Fracital/powerMouse",
+      "reason": "powerMouse repository"
+    },
+    {
+      "value": "holywisp",
+      "reason": "SystemYA's proxy glue (src/systemya/stomp-config.json)"
+    },
+    {
+      "value": "holywisp.fracit.al",
+      "reason": "Wisp relay host"
+    },
+    {
+      "value": "holywisp.fracit.al/",
+      "reason": "Wisp relay URL (stomp-config.json)"
+    },
+    {
+      "value": "instantiateEpoxy",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "just-call-stomp",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "justCallStomp",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "lastfmThroughStomp",
+      "reason": "SystemYA's proxy glue (src/fracital/auth.ts)"
+    },
+    {
+      "value": "libcurl ",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "libcurl\"",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "libcurl$",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "libcurl'",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "libcurl-",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "libcurl-transport",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "libcurl/",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "libcurl:",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "libcurl<",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "libcurlIndex",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "libcurl_",
+      "reason": "the name libcurl as a word"
+    },
+    {
+      "value": "libcurl_abort",
+      "reason": "libcurl transport name (node_modules/@mercuryworkshop/libcurl-transport/dist/index.js)"
+    },
+    {
+      "value": "libcurl_active",
+      "reason": "libcurl transport name (node_modules/@mercuryworkshop/libcurl-transport/dist/index.js)"
+    },
+    {
+      "value": "libcurl_full",
+      "reason": "libcurl transport name (node_modules/@mercuryworkshop/libcurl-transport/dist/index.js)"
+    },
+    {
+      "value": "libcurl_load",
+      "reason": "libcurl transport name (node_modules/@mercuryworkshop/libcurl-transport/dist/index.js)"
+    },
+    {
+      "value": "libcurl_version",
+      "reason": "libcurl transport name (node_modules/@mercuryworkshop/libcurl-transport/dist/index.js)"
+    },
+    {
+      "value": "loadEpoxy",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/index.js)"
+    },
+    {
+      "value": "loadScramjetWasm",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "oauthThroughStomp",
+      "reason": "SystemYA's proxy glue (src/fracital/auth.ts)"
+    },
+    {
+      "value": "offlineWithWisp",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "opensWisp",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "patchUltravioletWorker",
+      "reason": "website2 proxy glue (src/lib/proxyAssetResponse.ts)"
+    },
+    {
+      "value": "powerMouse",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/app-worker.js)"
+    },
+    {
+      "value": "powerMouse ",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": "powerMouse\"",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": "powerMouse$",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": "powerMouse'",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": "powerMouse-",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": "powerMouse/",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": "powerMouse:",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": "powerMouse<",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": "powerMouse_",
+      "reason": "the name powerMouse as a word"
+    },
+    {
+      "value": "prepare-powermouse",
+      "reason": "SystemYA's proxy glue (src/systemya/omni/ui.ts)"
+    },
+    {
+      "value": "prepare-stomp",
+      "reason": "SystemYA's proxy glue (src/systemya/proxy-frame.js)"
+    },
+    {
+      "value": "scramjet",
+      "reason": "website2 proxy glue (src/lib/huRouter.js)"
+    },
+    {
+      "value": "scramjet-attr",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "scramjet-controller",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "scramjet-injected",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "scramjet-utils",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "scramjetConfig",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "scramjetFrames",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "scramjetGo",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "scramjetPath",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "scramjetReady",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "scramjetTargetHostname",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "scramjetWasm",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "separateBareServer",
+      "reason": "website2 proxy glue (src/lib/register-sw.ts)"
+    },
+    {
+      "value": "separateWispServer",
+      "reason": "website2 proxy glue (src/lib/register-sw.ts)"
+    },
+    {
+      "value": "setBareServer",
+      "reason": "website2 proxy glue (src/lib/cookies.ts)"
+    },
+    {
+      "value": "setWispServer",
+      "reason": "website2 proxy glue (src/lib/cookies.ts)"
+    },
+    {
+      "value": "setupBareMux",
+      "reason": "website2 proxy glue (src/lib/cookies.ts)"
+    },
+    {
+      "value": "setupScramjet",
+      "reason": "website2 proxy glue (src/lib/cookies.ts)"
+    },
+    {
+      "value": "spWispSave",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "stomp ",
+      "reason": "the name stomp as a word"
+    },
+    {
+      "value": "stomp\"",
+      "reason": "the name stomp as a word"
+    },
+    {
+      "value": "stomp$",
+      "reason": "the name stomp as a word"
+    },
+    {
+      "value": "stomp'",
+      "reason": "the name stomp as a word"
+    },
+    {
+      "value": "stomp-adblock",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "stomp-allowed-origins",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stomp-away",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-blob-answer",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-build",
+      "reason": "SystemYA's proxy glue (src/systemya/proxy.ts)"
+    },
+    {
+      "value": "stomp-bytes",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-cached",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-carrier",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stomp-carrier-host",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stomp-carrier-watch",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stomp-config",
+      "reason": "SystemYA's proxy glue (src/systemya/stomp.ts)"
+    },
+    {
+      "value": "stomp-connection",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-cors",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-demo",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/app-worker.js)"
+    },
+    {
+      "value": "stomp-demo-themes",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/theme.js)"
+    },
+    {
+      "value": "stomp-document-bundles",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "stomp-ech",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stomp-encoding",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-fidelity-probe",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/fp-probe2.html)"
+    },
+    {
+      "value": "stomp-filters",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "stomp-h3",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stomp-hops",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-http-cache",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "stomp-jar",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-kept",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-memory",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-oauth",
+      "reason": "SystemYA's proxy glue (src/systemya/stomp.ts)"
+    },
+    {
+      "value": "stomp-opaque",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-profile-worker",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stomp-protocol",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-remote",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stomp-revalidated",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-rewrite",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rewriteWorker.js)"
+    },
+    {
+      "value": "stomp-rewrite-cache",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "stomp-shard",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stomp-shared",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stomp-site-agent",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stomp-size",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-sri-refused",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-tao",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-tao-denied",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-timing-only",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-tor",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/error.html)"
+    },
+    {
+      "value": "stomp-tor-client",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "stomp-transport-worker",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stomp-unreported",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-wisp-carrier",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stomp-worker-script",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp-write-end",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rewriterLib.js)"
+    },
+    {
+      "value": "stomp-xhr",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stomp.fracit.al",
+      "reason": "STomp host"
+    },
+    {
+      "value": "stomp:",
+      "reason": "the name stomp as a word"
+    },
+    {
+      "value": "stomp<",
+      "reason": "the name stomp as a word"
+    },
+    {
+      "value": "stompClientHints",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "stompClientOrigins",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "stompConfig",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "stompCookies",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stompDeviceGrants",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stompDeviceIds",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "stompError",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stompMediaLoads",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "stompMessage",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stompNavigate",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "stompOAuth",
+      "reason": "SystemYA's proxy glue (src/fracital/auth.ts)"
+    },
+    {
+      "value": "stompPasskeys",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stompPermissions",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stompReported",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "stompServiceWorkers",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "stompStorage",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "stompUsable",
+      "reason": "SystemYA's proxy glue (src/fracital/auth.ts)"
+    },
+    {
+      "value": "stomp_h3",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stomp_h3_bg",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/h3/stomp_h3.js)"
+    },
+    {
+      "value": "systemya.fracit.al",
+      "reason": "the site's real host"
+    },
+    {
+      "value": "tPacketWispTransportClosed",
+      "reason": "epoxy transport name (node_modules/@mercuryworkshop/epoxy-transport/dist/epoxy-simd.wasm)"
+    },
+    {
+      "value": "tor-over-wisp",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "torDirectory",
+      "reason": "stomp-config.json key"
+    },
+    {
+      "value": "ultraviolet",
+      "reason": "website2 proxy glue (src/lib/proxyRoutes.js)"
+    },
+    {
+      "value": "uv.bundle.js",
+      "reason": "UV script"
+    },
+    {
+      "value": "uv.client.js",
+      "reason": "UV script"
+    },
+    {
+      "value": "uv.config.js",
+      "reason": "UV config script"
+    },
+    {
+      "value": "uv.handler.js",
+      "reason": "UV script"
+    },
+    {
+      "value": "uv.sw.js",
+      "reason": "UV service worker"
+    },
+    {
+      "value": "webTransport",
+      "reason": "stomp-config.json key"
+    },
+    {
+      "value": "wisp ",
+      "reason": "the name wisp as a word"
+    },
+    {
+      "value": "wisp\"",
+      "reason": "the name wisp as a word"
+    },
+    {
+      "value": "wisp$",
+      "reason": "the name wisp as a word"
+    },
+    {
+      "value": "wisp'",
+      "reason": "the name wisp as a word"
+    },
+    {
+      "value": "wisp-protocol",
+      "reason": "powerMouse UI name (vendor/powermouse/demo/public/tor-client/service.mjs)"
+    },
+    {
+      "value": "wisp-v2-server-stream",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "wisp:",
+      "reason": "the name wisp as a word"
+    },
+    {
+      "value": "wisp<",
+      "reason": "the name wisp as a word"
+    },
+    {
+      "value": "wispServer",
+      "reason": "website2 config key"
+    },
+    {
+      "value": "wisp_connections",
+      "reason": "libcurl transport name (node_modules/@mercuryworkshop/libcurl-transport/dist/index.js)"
+    },
+    {
+      "value": "wisp_url",
+      "reason": "libcurl transport name (node_modules/@mercuryworkshop/libcurl-transport/dist/index.js)"
+    },
+    {
+      "value": "wisp_version",
+      "reason": "libcurl transport name (node_modules/@mercuryworkshop/libcurl-transport/dist/index.js)"
+    },
+    {
+      "value": "wisp_ws_protocols",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "wss://holywisp",
+      "reason": "Wisp relay URL"
+    },
+    {
+      "value": "wss://holywisp.fracit.al/",
+      "reason": "Wisp relay URL (stomp-config.json)"
+    },
+    {
+      "value": "x-stomp-abort",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "x-stomp-call",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "x-stomp-call-moved",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "x-stomp-call-policy",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "x-stomp-call-token",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "x-stomp-called-url",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "x-stomp-copy",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "x-stomp-credentials",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "x-stomp-digest",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "x-stomp-extension-initiator",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "x-stomp-load",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "x-stomp-opaque",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "x-stomp-part",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "x-stomp-partition",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "x-stomp-preflight",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "x-stomp-response",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "x-stomp-shell-end",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "x-stomp-size",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "x-stomp-stored-at",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "x-stomp-sync-answer",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rewriterLib.js)"
+    },
+    {
+      "value": "x-stomp-sync-probe",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rewriterLib.js)"
+    },
+    {
+      "value": "x-stomp-timeout",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
+      "value": "x-stomp-vary",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    },
+    {
+      "value": "x-stomp-vary-all",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/serviceWorker.js)"
+    }
+  ]
+}

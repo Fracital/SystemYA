@@ -1,0 +1,9 @@
+# estrogen's settings for dist/ (scripts/protect-dist.mjs).
+#
+# vendor = [] sends every script, STomp's and the player's included, through the bytecode VM
+# instead of the proxy pass. The proxy pass renames STomp's names in the files it takes but not in
+# the UI scripts that call them (StompController), so `names` holds one token that matches
+# nothing, turning that rename off.
+[proxy]
+vendor = []
+names = ["__systemya_no_proxy_substitution_7f81"]
