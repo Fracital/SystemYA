@@ -56,6 +56,7 @@ const FIXED = [
   ["systemya.fracit.al", "the site's real host"],
   ["torDirectory", "stomp-config.json key"],
   ["webTransport", "stomp-config.json key"],
+  // the runtime's fixed folders before prepare-stomp.mjs minted them per build
   ["/vendor/rt/", "STomp runtime path"],
   ["/vendor/rs/", "STomp Tor runtime path"],
   ["__uv$config", "UV global"],

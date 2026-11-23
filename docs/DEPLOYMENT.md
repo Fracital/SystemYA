@@ -86,14 +86,14 @@ page files), the old-path and email-link mapping and the entry script.
 
 ### Edge paths
 
-| URL                   | Served by                                                                                          |
-| --------------------- | -------------------------------------------------------------------------------------------------- |
-| `/ui/`, `/vendor/rt/` | The browser UI and STomp's runtime, copied in by `prepare:stomp`                                   |
-| `/vendor/pl/`         | The Flash player (`@ruffle-rs/ruffle`), copied in by `prepare:stomp`                               |
-| `/room/`              | Edge proxy to Holt, platform `systemya`, including realtime WebSockets. The edge adds the license. |
-| `/v1/games/`          | Edge proxy to Holy Unblocker's games catalog API                                                   |
-| `/cdn/`               | Edge proxy to Holy Unblocker's SDK and game CDN                                                    |
-| `/api/`               | Edge proxy to the Fracital server (Fracital Accounts)                                              |
+| URL                        | Served by                                                                                                     |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `/ui/`, `/vendor/<8 hex>/` | The browser UI and STomp's runtime, copied in by `prepare:stomp` (the runtime's two folders minted per build) |
+| `/vendor/pl/`              | The Flash player (`@ruffle-rs/ruffle`), copied in by `prepare:stomp`                                          |
+| `/room/`                   | Edge proxy to Holt, platform `systemya`, including realtime WebSockets. The edge adds the license.            |
+| `/v1/games/`               | Edge proxy to Holy Unblocker's games catalog API                                                              |
+| `/cdn/`                    | Edge proxy to Holy Unblocker's SDK and game CDN                                                               |
+| `/api/`                    | Edge proxy to the Fracital server (Fracital Accounts)                                                         |
 
 The build must not write files under `room/`, `v1/`, `cdn/` or `api/`. For an
 unknown path the edge serves `/index.html` with status 200, and the frontend
@@ -142,8 +142,24 @@ browser UI full size under the navbar, in a
 same-origin frame (`src/systemya/proxy.ts`). The UI is the `demo/public`
 folder of the `vendor/powermouse` submodule. After a clone, run
 `git submodule update --init vendor/powermouse`. `npm run prepare:stomp` (run
-by `dev` and `build`) copies it to `public/ui/` and STomp's runtime to
-`public/vendor/rt/`. Both folders are generated and ignored by git.
+by `dev` and `build`) copies it to `public/ui/` and STomp's runtime to two folders under
+`public/vendor/` (below). They are generated and ignored by git.
+
+The runtime's folders get new names every build, as its files do: eight hex
+digits under `runtimeRoot` in `stomp-config.json` (`/vendor/`), one for the
+normal service worker's scope (`directory`) and one for Tor mode's
+(`torDirectory`), written to `src/systemya/stomp-build.json`. So no served
+path stays the same from build to build. The root stays fixed because the edge
+sends the browser page's embedder policy (`require-corp`) for `/ui/` and
+`/vendor/`. `prepare:stomp` deletes the folders earlier builds left under
+`public/vendor/` (minted ones and the old fixed `rt`, `rs` and `st`) and keeps
+`pl`. Each deploy therefore registers the worker at a new scope. A tab open
+across the deploy keeps the last build's worker, whose files the edge keeps for
+72 hours (`keep-recent.mjs`). The browser page, and sign-in when it starts
+STomp, unregister another build's registration under `/vendor/` once its worker
+script is gone from the edge (`src/systemya/retire-workers.ts`), so
+registrations do not pile up. STomp's cookie jar and storage databases belong
+to the origin, not to a scope, so a new folder loses no browsing data.
 
 The copy changes only fixed strings: the runtime's paths, the transports
 (served as `.js`, because the edge serves `.mjs` as a download), the title,
@@ -182,10 +198,10 @@ tor-js's `wasm-file` entry inside, into `/ui/ky.<stamp>.js` and `/ui/kz.<stamp>.
 arti's wasm as `/ui/kw.<stamp>.wasm` (the bundles name it so, relative to themselves), points
 the UI's Tor descriptor at them and sets `torClient` in the UI's config, so the toggle is
 offered. Tor mode is a profile of its own and its service worker has a scope of its own, as
-powerMouse's `/stomp-tor/`: `torDirectory` in `stomp-config.json` (`/vendor/rs/`), where
+powerMouse's `/stomp-tor/`: the build's `torDirectory`, where
 `prepare-stomp.mjs` copies the runtime's scoped files (the worker and what the controller
 names by its assets, 8.8 MB) again; the transports and the page's scripts stay in
-`/vendor/rt/`. No served name, frame address or tab address has the word: the transport
+`directory`. No served name, frame address or tab address has the word: the transport
 worker's script address carries the profile's `profile=tor`, as it does on powerMouse.
 
 The UI keeps its own frame's
@@ -201,7 +217,7 @@ file of the package (`NAME_ONLY` in `prepare-stomp.mjs`: the call page,
 gets a stamped name too (`pg.<stamp>.html`) when the package's
 `DEFAULT_ASSETS` has it, and nothing is copied for it. Since 623ea88 the UI
 dials by default where the browser has the Navigation API, so every tab's
-frame has that page's address, `/vendor/rt/pg.<stamp>.html`, and no site's. The names are written
+frame has that page's address, `/vendor/<folder>/pg.<stamp>.html`, and no site's. The names are written
 to `src/systemya/stomp-build.json`. `src/systemya/proxy-frame.js` runs inside the
 UI and passes those names to STomp. `prepare:stomp` updates the folders in
 place, so a running `npm run dev` picks up the new files.

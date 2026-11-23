@@ -34,7 +34,9 @@ yarn.lock
 # fetched adblock blocklists (npm run fetch-adblock)
 public/assets/blacklist.txt
 public/assets/txt/
-# STomp runtime, copied from node_modules by prepare:stomp before every build
+# STomp runtime, copied from node_modules by prepare:stomp before every build into folders
+# minted per build (and the fixed rt, rs and st of older builds)
+public/vendor/[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]/
 public/vendor/st/
 public/vendor/rt/
 public/vendor/rs/

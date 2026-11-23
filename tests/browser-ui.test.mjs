@@ -20,8 +20,10 @@ import {
   RUNTIME,
   PAGE_FILES,
   assetKeys,
+  mintDirectories,
   mintHelperNames,
   prepareStomp,
+  pruneRuntimeFolders,
   syncDirectory,
 } from "../scripts/prepare-stomp.mjs";
 import {
@@ -94,7 +96,7 @@ async function fixture(dir) {
   await writeFile(join(epoxy, "h3/stomp_h3_bg.wasm"), "wasm ".repeat(20));
   const libcurl = join(dir, "libcurl.mjs");
   await writeFile(libcurl, "// libcurl ".repeat(10));
-  return { source: dist, epoxy, libcurl };
+  return { source: dist, epoxy, libcurl, directory: "/vendor/0a1b2c3d/" };
 }
 
 test("the runtime ships under short stamped names that change every build", async () => {
@@ -140,6 +142,45 @@ test("the runtime ships under short stamped names that change every build", asyn
       "utf8",
     );
     assert.doesNotMatch(sw, /sourceMappingURL/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("the runtime's folders get new neutral names every build, and old ones are pruned", async () => {
+  const seen = new Set();
+  for (let i = 0; i < 20; i++) {
+    const { directory, torDirectory } = mintDirectories("/vendor/");
+    for (const path of [directory, torDirectory]) {
+      assert.match(path, /^\/vendor\/[0-9a-f]{8}\/$/);
+      assert.doesNotMatch(path, NAME_WORDS);
+      assert.ok(!seen.has(path), path);
+      seen.add(path);
+    }
+    assert.notEqual(directory, torDirectory);
+  }
+  assert.throws(() => mintDirectories("vendor"), /runtimeRoot/);
+  const dir = await mkdtemp(join(tmpdir(), "systemya-prune-"));
+  try {
+    for (const name of [
+      "rt",
+      "rs",
+      "st",
+      "pl",
+      "0123abcd",
+      "89abcdef",
+      "notes",
+    ])
+      await mkdir(join(dir, name, "x"), { recursive: true });
+    await writeFile(join(dir, "kept.txt"), "x");
+    await pruneRuntimeFolders(dir, ["89abcdef"]);
+    assert.deepEqual((await readdir(dir)).sort(), [
+      "89abcdef",
+      "kept.txt",
+      "notes",
+      "pl",
+    ]);
+    await pruneRuntimeFolders(join(dir, "missing"), []);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
@@ -296,11 +337,13 @@ test(
     const dir = await mkdtemp(join(tmpdir(), "systemya-ui-"));
     try {
       const inputs = await fixture(dir);
+      const { directory, torDirectory } = mintDirectories(config.runtimeRoot);
       const runtime = await prepareStomp({
         ...inputs,
-        destination: join(dir, "public/vendor/rt"),
-        torDirectory: config.torDirectory,
-        torDestination: join(dir, "public/vendor/rs"),
+        directory,
+        destination: join(dir, "public", directory),
+        torDirectory,
+        torDestination: join(dir, "public", torDirectory),
       });
       const names = mintHelperNames();
       const ui = await preparePowerMouse({
@@ -334,12 +377,13 @@ test(
       const features = await uiFeatures(fileURLToPath(demo));
       if (features.torClient) {
         // Tor mode's worker has a scope of its own, with the runtime's scoped files in it
-        assert.match(
-          js,
-          /(?:const |,)DIRECTORY=TOR_REQUESTED\?"\/vendor\/rs\/":"\/vendor\/rt\/"/,
+        assert.ok(
+          js.includes(
+            `DIRECTORY=TOR_REQUESTED?"${torDirectory}":"${directory}"`,
+          ),
         );
         assert.deepEqual(
-          (await readdir(join(dir, "public/vendor/rs"))).sort(),
+          (await readdir(join(dir, "public", torDirectory))).sort(),
           [...runtime.torFiles].sort(),
         );
         assert.ok(runtime.torFiles.includes(runtime.assets.serviceWorker));
@@ -355,7 +399,7 @@ test(
         assert.ok(js.includes(`/ui/${tor[0]}`) && js.includes(`/ui/${tor[1]}`));
         assert.doesNotMatch(js, /\/tor-client\//);
         const transport = await readFile(join(out, tor[0]), "utf8");
-        assert.ok(transport.includes(`/vendor/rt/${runtime.transport.epoxy}`));
+        assert.ok(transport.includes(`${directory}${runtime.transport.epoxy}`));
         for (const bundle of [
           transport,
           await readFile(join(out, tor[1]), "utf8"),
@@ -367,11 +411,11 @@ test(
           await readFile(join(out, `sy.${runtime.stamp}.js`), "utf8"),
           /torClient:(?:!0|true)/,
         );
-      } else assert.match(js, /(?:const |,)DIRECTORY="\/vendor\/rt\/"/);
+      } else assert.ok(js.includes(`DIRECTORY="${directory}"`));
       // no Tor-mode directory of the demo's (the Tor client's channel name, stomp-tor-client:,
       // names none)
       assert.doesNotMatch(js, /\/stomp-tor\//);
-      assert.match(js, /\/vendor\/rt\/ln\.[0-9a-f]{8}\.js/);
+      assert.ok(js.includes(`${directory}${runtime.transport.epoxy}`));
       // frame.js calls this global of the UI's script, so the copy keeps its name
       assert.match(js, /async function navigate\(/);
       assert.match(js, /\^\\\/ui\\\/icons\\\//);
@@ -666,7 +710,9 @@ test("CI checks out the submodule, pinned shallow", async () => {
     pkg.dependencies["@sysce/stomp"],
     /^\d+\.\d+\.\d+-nightly\.\d+\.g[0-9a-f]+$/,
   );
-  assert.equal(config.directory, "/vendor/rt/");
+  // the runtime's folders are minted per build under this root (prepare-stomp.mjs)
+  assert.equal(config.runtimeRoot, "/vendor/");
+  assert.ok(!("directory" in config) && !("torDirectory" in config));
   assert.equal(config.ui, "/ui/");
   assert.equal(config.wisp, "wss://holywisp.fracit.al/");
   // the session is found by the relay's /webtransport.json, the WebSocket kept as the fallback

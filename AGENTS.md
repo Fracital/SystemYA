@@ -37,8 +37,9 @@ May 2022 interface and builds to a static Astro SPA at `systemya.fracit.al`.
   rewrites them), and never link to an old path such as `/theatre.html`. See
   "Routes" in `docs/DEPLOYMENT.md`.
 - `/?2` (old path `/app/`) is the browser page: the `vendor/powermouse`
-  submodule's UI, copied to `/ui/` with the runtime in `/vendor/rt/` by
-  `prepare:stomp`, under names stamped per build. Open sites with `openProxy(url)` and same-origin pages
+  submodule's UI, copied to `/ui/` with the runtime in two folders under
+  `/vendor/` by `prepare:stomp`, under names stamped per build (folders
+  included). Open sites with `openProxy(url)` and same-origin pages
   with `openFrame(src, title)` from `src/systemya/proxy.ts`. Never write a
   readable address into the fragment, and keep served names and the page's
   text free of proxy words (`scripts/check-neutral-dist.mjs`).

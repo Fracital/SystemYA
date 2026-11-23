@@ -10,6 +10,8 @@
  */
 import { navigate } from "astro:transitions/client";
 import build from "./stomp-build.json";
+import config from "./stomp-config.json";
+import { retireStaleWorkersLater } from "./retire-workers";
 import { routeHref } from "./routes";
 import {
   frameHash,
@@ -198,6 +200,11 @@ export function mountProxy(root: HTMLElement): () => void {
   if (!main) return () => {};
   view = undefined;
   render(main, readProxyHash(location.hash));
+  // the service workers earlier builds registered at their own minted scopes
+  retireStaleWorkersLater(config.runtimeRoot, [
+    build.directory,
+    build.torDirectory,
+  ]);
 
   // The UI reports its fragment (the sealed route of the page on show). The address bar keeps
   // it with replaceState, so browsing inside the UI does not stack entries of its own (the

@@ -67,7 +67,7 @@ export function patches({
   const torOff = tor && !torClient;
   if (torClient && !(torDirectory && torFiles))
     throw new Error(
-      "The browser UI has the Tor client: stomp-config.json needs torDirectory, and tor-js must be installed",
+      "The browser UI has the Tor client: the runtime needs a Tor directory (prepare-stomp.mjs), and tor-js must be installed",
     );
   return {
     "pm/main.js": [
@@ -634,7 +634,10 @@ export async function preparePowerMouse({
       `The browser UI is missing at ${source}. Run: git submodule update --init vendor/powermouse`,
     );
   const stamp = runtime.stamp ?? mintStamp();
-  const { directory, ui } = config;
+  const { ui } = config;
+  const { directory } = runtime;
+  if (!directory)
+    throw new Error("The runtime has no directory (prepare-stomp.mjs)");
   destination ??= resolve("public", ui.replace(/^\/|\/$/g, ""));
   const files = Object.fromEntries(
     Object.entries(RENAMED).map(([from, to]) => [from, stamped(to, stamp)]),

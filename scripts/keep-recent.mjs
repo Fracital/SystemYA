@@ -2,8 +2,8 @@
  * What a deploy keeps on the edge after it leaves the build: every file the site served in the
  * KEEP_HOURS before the last deploy.
  *
- * Each build renames the browser UI and the runtime (`/ui/ix.<stamp>.html`, `/vendor/rt/sw.<stamp>.js`,
- * ...), and Astro's chunks are named by their content. A page loaded before a deploy still names
+ * Each build renames the browser UI and the runtime (`/ui/ix.<stamp>.html`,
+ * `/vendor/<folder>/sw.<stamp>.js`, ...), and Astro's chunks are named by their content. A page loaded before a deploy still names
  * the files of its own build: an open tab, its browser page's frames and service worker, and a page
  * that Back or Forward takes from the browser's cache without asking the edge. Deleted, those
  * files get the edge's fallback, the SystemYA shell, which shows "Page not found" in the browser's

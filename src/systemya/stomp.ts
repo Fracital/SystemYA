@@ -1,13 +1,15 @@
 /**
  * STomp's controller for code outside the browser page (sign-in). Browsing runs in the UI on
  * /app/ (src/systemya/proxy.ts), which starts its own controller on the same runtime and service
- * worker. scripts/prepare-stomp.mjs prepares the runtime under DIRECTORY with this build's file
- * names and helper names, and writes them to stomp-build.json.
+ * worker. scripts/prepare-stomp.mjs prepares the runtime under DIRECTORY (a folder minted per
+ * build under stomp-config.json's runtimeRoot) with this build's file names and helper names,
+ * and writes them to stomp-build.json.
  */
 import type { StompController } from "@sysce/stomp";
 import config from "./stomp-config.json";
 import build from "./stomp-build.json";
 import { openProxy } from "./proxy";
+import { retireStaleWorkersLater } from "./retire-workers";
 
 const DIRECTORY = build.directory;
 // The edge has no Wisp relay for systemya.fracit.al; Fracital's public relay carries STomp.
@@ -37,6 +39,10 @@ export function bootStomp(): Promise<StompController> {
       const registration = await Controller.register(DIRECTORY, {
         assets: ASSETS,
       });
+      retireStaleWorkersLater(config.runtimeRoot, [
+        DIRECTORY,
+        build.torDirectory,
+      ]);
       const controller = new Controller({
         serviceworker: registration,
         transport: {

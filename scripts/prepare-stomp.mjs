@@ -2,6 +2,7 @@ import {
   mkdir,
   readFile,
   readdir,
+  rm,
   rmdir,
   unlink,
   writeFile,
@@ -84,6 +85,39 @@ export const stamped = (name, stamp) =>
 
 export const mintStamp = () => randomBytes(4).toString("hex");
 
+/** A runtime folder's name: 8 hex digits, minted per build like the stamp but apart from it. */
+export const FOLDER = /^[0-9a-f]{8}$/;
+
+/**
+ * The runtime's two service worker scopes under `root` (stomp-config.json runtimeRoot), minted
+ * per build, so no served path is the same from one build to the next: `directory` for the
+ * normal worker, `torDirectory` for Tor mode's. The root stays fixed: the edge sends the browser
+ * page's embedder policy for /vendor/ (docs/DEPLOYMENT.md).
+ */
+export function mintDirectories(root) {
+  if (!/^\/(?:[\w-]+\/)+$/.test(root))
+    throw new Error(
+      `stomp-config.json: runtimeRoot must be a folder, not ${root}`,
+    );
+  const directory = mintStamp();
+  let tor = mintStamp();
+  while (tor === directory) tor = mintStamp();
+  return { directory: `${root}${directory}/`, torDirectory: `${root}${tor}/` };
+}
+
+/** Folders an earlier build left under the runtime root: minted ones, and the fixed rt, rs and
+ * st of builds before the names were minted. Anything else there (the player's pl) stays. */
+export async function pruneRuntimeFolders(parent, keep) {
+  if (!existsSync(parent)) return;
+  for (const entry of await readdir(parent, { withFileTypes: true }))
+    if (
+      entry.isDirectory() &&
+      !keep.includes(entry.name) &&
+      (FOLDER.test(entry.name) || ["rt", "rs", "st"].includes(entry.name))
+    )
+      await rm(join(parent, entry.name), { recursive: true, force: true });
+}
+
 /**
  * The five helper globals STomp's rewriter, inject bundles and error page meet on, minted per
  * build as Fracital does, so a deployment never carries the package defaults ($s$j and so on).
@@ -144,12 +178,14 @@ export async function prepareStomp({
   source,
   epoxy,
   libcurl,
-  destination = resolve("public/vendor/rt"),
-  directory = "/vendor/rt/",
+  destination,
+  directory,
   torDestination = null,
   torDirectory = null,
   stamp = mintStamp(),
 } = {}) {
+  if (!destination || !directory)
+    throw new Error("prepareStomp needs a destination and its directory");
   if (!source) {
     try {
       source = (await import("@sysce/stomp/path")).stompPath;
@@ -326,6 +362,11 @@ if (
   const local = process.env.SYSTEMYA_POWERMOUSE_WORKTREE
     ? resolve(process.env.SYSTEMYA_POWERMOUSE_WORKTREE)
     : null;
+  const { directory, torDirectory } = mintDirectories(config.runtimeRoot);
+  await pruneRuntimeFolders(folder(config.runtimeRoot), [
+    folder(directory).split(/[\\/]/).pop(),
+    folder(torDirectory).split(/[\\/]/).pop(),
+  ]);
   const runtime = await prepareStomp({
     ...(local && {
       source: resolve(local, "dist"),
@@ -338,12 +379,10 @@ if (
         "node_modules/@mercuryworkshop/libcurl-transport/dist/index.mjs",
       ),
     }),
-    directory: config.directory,
-    destination: folder(config.directory),
-    ...(config.torDirectory && {
-      torDirectory: config.torDirectory,
-      torDestination: folder(config.torDirectory),
-    }),
+    directory,
+    destination: folder(directory),
+    torDirectory,
+    torDestination: folder(torDirectory),
     stamp,
   });
   const ui = await preparePowerMouse({
@@ -359,6 +398,7 @@ if (
   const build = {
     stamp,
     directory: runtime.directory,
+    torDirectory: runtime.torDirectory,
     assets: runtime.assets,
     controller: runtime.page.module,
     transport: runtime.transport,

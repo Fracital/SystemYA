@@ -1842,7 +1842,7 @@
     },
     {
       "value": "stomp-config",
-      "reason": "SystemYA's proxy glue (src/systemya/stomp.ts)"
+      "reason": "SystemYA's proxy glue (src/systemya/proxy.ts)"
     },
     {
       "value": "stomp-connection",
