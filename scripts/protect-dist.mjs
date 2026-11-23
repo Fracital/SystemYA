@@ -1,112 +1,201 @@
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { createHash } from "node:crypto";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { checkNeutralDist } from "./check-neutral-dist.mjs";
 import { loadCanaries, scanDist, summarize } from "./check-leaks.mjs";
-import { vmInventory, vmProblems } from "./check-vm.mjs";
+import { REPORT, loadReport, vmInventory, vmProblems } from "./check-vm.mjs";
 
 /**
  * The last step of `npm run build`: protects dist/ in place with estrogen (@sysce/estrogen,
- * estrogen.toml), then runs the leak gate. The build fails if estrogen reports a canary or a
- * script it would leave unprotected, if any served script is outside the VM, if any canary in
- * canaries.json is in a served file (scripts/check-leaks.mjs), or if the output is no longer
- * neutral. estrogen rewrites a tree once: run it on a fresh astro build, never on its own output.
+ * estrogen.toml), then runs the leak gate. The build fails if estrogen finds a canary, leaves a
+ * file unprotected or a script outside the VM (`--require-vm`), if any served script is outside
+ * the VM by its JSON report (scripts/check-vm.mjs), if any canary in canaries.json is in a served
+ * file (scripts/check-leaks.mjs), or if the output is no longer neutral.
+ *
+ * estrogen writes no header (`--marker ""`), so its output carries nothing that names it, and
+ * nothing in dist/ tells a protected tree from a fresh one. estrogen rewrites a tree once, so the
+ * hashes of every file it wrote are kept in STAMP, outside dist/: a tree that still holds one of
+ * them is refused, and a fresh astro build has none.
  */
 
-const dir = resolve(process.argv[2] ?? "dist");
-const canaryList = resolve("canaries.json");
-if (!existsSync(resolve(dir, "index.html")))
-  throw new Error(`No build in ${dir}`);
-const before = vmInventory(dir);
-if (before.scripts !== before.unprotected.length)
-  throw new Error(`${dir} is already protected; build it again first`);
+export const STAMP = resolve(
+  "node_modules/.cache/systemya-protect/protected.json",
+);
 
-const bin = resolve("node_modules/.bin/estrogen");
-const base = [
-  "-j",
-  "4",
-  "--config",
-  "estrogen.toml",
-  "--module-glob",
-  "_astro/*.js",
-  "--shared-runtime",
-  "--no-function-source-warning",
-  "--verbose",
-];
-const estrogen = (...args) => {
-  const run = spawnSync(bin, [...base, ...args, dir], { encoding: "utf8" });
-  if (run.error) throw run.error;
-  return { status: run.status, out: `${run.stdout}${run.stderr}` };
-};
+const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
-/** What estrogen found wrong in a run's output. A page or SVG it had nothing to rewrite is not a
- * problem: estrogen counts it as unprotected (and --check fails on it while the run passes), but
- * the leak gate still reads it. */
-function estrogenProblems({ status, out }) {
-  const problems = [];
-  for (const line of out.split("\n")) {
-    const unchanged = /^\s+unchanged\s+(\S.*)$/.exec(line);
-    if (unchanged && !/\.(?:html|svg)$/.test(unchanged[1]))
-      problems.push(`estrogen left a script unprotected: ${unchanged[1]}`);
-    if (
-      /^estrogen: /.test(line) &&
-      !/^estrogen: \d+ file\(s\): /.test(line) &&
-      !/eligible file\(s\) (?:had nothing to rewrite|are unprotected)/.test(
-        line,
-      )
-    )
-      problems.push(line);
+function hashes(dir, paths) {
+  return paths.map((path) => sha256(readFileSync(join(dir, path))));
+}
+
+/** The files in `dir` that a recorded estrogen run wrote. */
+export function protectedFiles(dir, stamp = STAMP) {
+  if (!existsSync(stamp)) return [];
+  const recorded = new Set(JSON.parse(readFileSync(stamp, "utf8"))[dir] ?? []);
+  if (!recorded.size) return [];
+  const found = [];
+  for (const name of readdirSync(dir, { recursive: true })) {
+    const path = join(dir, String(name));
+    let bytes;
+    try {
+      bytes = readFileSync(path);
+    } catch (error) {
+      if (error.code === "EISDIR") continue;
+      throw error;
+    }
+    if (recorded.has(sha256(bytes))) found.push(String(name));
   }
-  if (status !== 0 && !problems.length && !/are unprotected/.test(out))
-    problems.push(`estrogen exited ${status}:\n${out}`);
+  return found;
+}
+
+/** Records the files a run wrote: those its report lists as obfuscated, and the files it added. */
+export function recordProtected(dir, report, added, stamp = STAMP) {
+  const written = (report.files ?? [])
+    .filter((file) => file.status === "obfuscated")
+    .map((file) => relative(dir, resolve(file.path)));
+  const all = existsSync(stamp) ? JSON.parse(readFileSync(stamp, "utf8")) : {};
+  all[dir] = hashes(dir, [...written, ...added]);
+  mkdirSync(dirname(stamp), { recursive: true });
+  writeFileSync(stamp, `${JSON.stringify(all)}\n`);
+}
+
+/** What a run's report and exit say went wrong. */
+export function reportProblems(report, status, stderr) {
+  if (!report)
+    return [`estrogen exited ${status} without a report:\n${stderr.trim()}`];
+  const problems = [];
+  if (report.error) {
+    problems.push(
+      `estrogen stopped (${report.error.kind}): ${report.error.message}`,
+    );
+    for (const { path, canary, form } of report.error.canaries ?? [])
+      problems.push(
+        `estrogen found a canary: ${path}: ${JSON.stringify(canary)} (${form})`,
+      );
+  }
+  for (const gate of report.gates ?? [])
+    problems.push(`${gate.message}: ${(gate.paths ?? []).join(", ")}`);
+  for (const file of report.files ?? [])
+    if (file.status === "unchanged")
+      problems.push(`estrogen left a file unprotected: ${file.path}`);
+  if (status !== 0 && !problems.length)
+    problems.push(`estrogen exited ${status}:\n${stderr.trim()}`);
   return problems;
 }
 
-const failures = [];
-const summary = (out) =>
-  out
-    .split("\n")
-    .find((line) => /^estrogen: \d+ file\(s\): /.test(line))
-    ?.replace(/^estrogen: /, "") ?? "stopped before its summary";
+function protect(dir, canaryList) {
+  const bin = resolve("node_modules/.bin/estrogen");
+  mkdirSync(dirname(REPORT), { recursive: true });
+  const run = (...args) => {
+    const done = spawnSync(
+      bin,
+      [
+        "-j",
+        "4",
+        "--config",
+        "estrogen.toml",
+        "--module-glob",
+        "_astro/*.js",
+        "--shared-runtime",
+        "--no-function-source-warning",
+        "--marker",
+        "",
+        "--require-vm",
+        "--report",
+        REPORT,
+        ...args,
+        dir,
+      ],
+      { encoding: "utf8" },
+    );
+    if (done.error) throw done.error;
+    const report = existsSync(REPORT) ? loadReport(REPORT) : null;
+    return { status: done.status, report, stderr: done.stderr };
+  };
 
-// A dry run with the canary list first: estrogen's own canary check over what it would write.
-const check = estrogen("--check", "--canary", canaryList);
-const checkProblems = estrogenProblems(check);
-failures.push(...checkProblems.map((p) => `--check: ${p}`));
-console.log(`estrogen --check: ${summary(check.out)}`);
-
-// The run itself takes the canary list too (its markup pass hides a canary <title> or <meta>
-// and encrypts a canary-bearing inline script), unless the dry run already found a canary:
-// estrogen then stops at the first file and leaves the rest of the tree unprotected, and the
-// leak gate below could only report part of what leaks.
-const canaryFound = checkProblems.some((p) => /canary/.test(p));
-const run = canaryFound ? estrogen() : estrogen("--canary", canaryList);
-failures.push(...estrogenProblems(run));
-console.log(`estrogen: ${summary(run.out)}`);
-
-const inventory = vmInventory(dir);
-failures.push(...vmProblems(inventory));
-console.log(
-  `VM: ${inventory.vm.length} of ${inventory.scripts - inventory.runtime.length} scripts (${inventory.classicShell.length} classic with a global shell), ${inventory.runtime.length} shared runtime, ${inventory.fallback.length} fallback, ${inventory.unprotected.length} unprotected`,
-);
-
-const canaries = loadCanaries(canaryList);
-const { files, leaks } = scanDist(dir, canaries);
-if (leaks.length) {
-  for (const line of summarize(leaks)) console.error(`leak: ${line}`);
-  failures.push(
-    `${new Set(leaks.map((l) => l.value)).size} of ${canaries.length} canaries found ${leaks.length} times in ${new Set(leaks.map((l) => l.path)).size} of ${files} served files`,
-  );
-} else
-  console.log(
-    `Leak gate: no canary in ${files} served files (${canaries.length} canaries, plain, base64 and URL-encoded)`,
-  );
-
-failures.push(...checkNeutralDist(dir).map((p) => `not neutral: ${p}`));
-
-if (failures.length) {
-  for (const failure of failures) console.error(failure);
-  console.error(`Protected build failed: ${failures.length} problem(s)`);
-  process.exit(1);
+  const failures = [];
+  const before = new Set(scripts(dir));
+  // The canary list makes estrogen check every file it writes (its markup pass also hides a
+  // canary <title> or <meta>). On a canary it writes nothing, so the tree is protected again
+  // without the list, and the leak gate below reports everything that leaks.
+  let result = run("--canary", canaryList);
+  failures.push(...reportProblems(result.report, result.status, result.stderr));
+  if (result.report?.error?.kind === "canary") {
+    result = run();
+    failures.push(
+      ...reportProblems(result.report, result.status, result.stderr),
+    );
+  }
+  if (result.report?.summary) {
+    const added = scripts(dir).filter((path) => !before.has(path));
+    recordProtected(dir, result.report, added);
+    console.log(
+      `estrogen ${result.report.estrogen}: ${Object.entries(
+        result.report.summary,
+      )
+        .map(([key, value]) => `${value} ${key}`)
+        .join(", ")}`,
+    );
+  }
+  return { failures, report: result.report };
 }
-console.log(`Protected: ${dir}`);
+
+function scripts(dir) {
+  return readdirSync(dir, { recursive: true })
+    .map(String)
+    .filter((path) => path.endsWith(".js"));
+}
+
+if (
+  process.argv[1] &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  const dir = resolve(process.argv[2] ?? "dist");
+  const canaryList = resolve("canaries.json");
+  if (!existsSync(resolve(dir, "index.html")))
+    throw new Error(`No build in ${dir}`);
+  const already = protectedFiles(dir);
+  if (already.length)
+    throw new Error(
+      `${dir} is already protected (${already.slice(0, 3).join(", ")}${already.length > 3 ? ", ..." : ""}); build it again first`,
+    );
+
+  const { failures, report } = protect(dir, canaryList);
+
+  if (report?.summary) {
+    const inventory = vmInventory(dir, report);
+    failures.push(...vmProblems(inventory));
+    console.log(
+      `VM: ${inventory.vm.length} of ${inventory.scripts - inventory.runtime.length} scripts (${inventory.classicShell.length} classic with a global shell), ${inventory.runtime.length} shared runtime, ${inventory.fallback.length} not VM, ${inventory.unprotected.length} unprotected`,
+    );
+  }
+
+  const canaries = loadCanaries(canaryList);
+  const { files, leaks } = scanDist(dir, canaries);
+  if (leaks.length) {
+    for (const line of summarize(leaks)) console.error(`leak: ${line}`);
+    failures.push(
+      `${new Set(leaks.map((l) => l.value)).size} of ${canaries.length} canaries found ${leaks.length} times in ${new Set(leaks.map((l) => l.path)).size} of ${files} served files`,
+    );
+  } else
+    console.log(
+      `Leak gate: no canary in ${files} served files (${canaries.length} canaries, plain, base64 and URL-encoded)`,
+    );
+
+  failures.push(...checkNeutralDist(dir).map((p) => `not neutral: ${p}`));
+
+  if (failures.length) {
+    for (const failure of failures) console.error(failure);
+    console.error(`Protected build failed: ${failures.length} problem(s)`);
+    process.exit(1);
+  }
+  console.log(`Protected: ${dir}`);
+}

@@ -271,11 +271,20 @@ The last step of `npm run build` is `scripts/protect-dist.mjs`. It runs
 estrogen (`@sysce/estrogen`, pinned exactly, settings in `estrogen.toml`) over
 `dist/` in place: every served script, the service worker, workers and player
 included, is compiled to estrogen's bytecode VM, with one shared VM runtime.
-The step then runs the leak gate. The build fails when any of these hold:
+estrogen writes no header (`--marker ""`), so no served file names it, and its
+JSON run report (`--report`) goes to
+`node_modules/.cache/systemya-protect/report.json`, outside `dist/`. The proxy
+rename takes one name map per build (`[proxy] scope = "build"`) for every
+script, page, stylesheet and wasm file. STomp's store names take fixed
+substitutes (`store_tokens`), so a visitor's cookies, settings and caches
+survive a deploy, and `wisp` stays as is where it is the option key an outside
+caller passes (`keep_keys`). The step then runs the leak gate. The build fails
+when any of these hold:
 
-- estrogen's own dry run (`--check` with the canary list) finds a canary or a
-  script it would leave unprotected
-- a served script is not in the VM (`scripts/check-vm.mjs`)
+- estrogen finds a canary from `canaries.json` in what it writes, leaves a file
+  unchanged, or leaves a script outside the VM (`--require-vm`)
+- a served script is not in the VM by the report, or is not the one shared
+  runtime (`scripts/check-vm.mjs`)
 - a canary from `canaries.json` is in any served file, as written, in base64
   or URL-encoded (`scripts/check-leaks.mjs`)
 - the output is no longer neutral
@@ -289,9 +298,11 @@ and the config keys. `npm run canaries` regenerates it from the package sources
 because estrogen's encrypted string pools are base64 text that could spell a
 shorter one by chance.
 
-`npm run verify:leaks [dir] [list]` and `npm run verify:vm [dir]` run the two
-checks on their own. estrogen rewrites a tree only once, so rebuild before
-protecting again.
+`npm run verify:leaks [dir] [list]` and `npm run verify:vm [dir] [report]` run
+the two checks on their own. estrogen rewrites a tree only once, and with no
+header nothing in `dist/` shows that it ran, so the step keeps the hashes of
+every file estrogen wrote in `node_modules/.cache/systemya-protect/` and
+refuses a tree that still holds one of them. Rebuild before protecting again.
 
 ## GitHub workflows
 

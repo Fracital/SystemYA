@@ -1,9 +1,40 @@
 # estrogen's settings for dist/ (scripts/protect-dist.mjs).
 #
-# vendor = [] sends every script, STomp's and the player's included, through the bytecode VM
-# instead of the proxy pass. The proxy pass renames STomp's names in the files it takes but not in
-# the UI scripts that call them (StompController), so `names` holds one token that matches
-# nothing, turning that rename off.
+# Every script goes through the bytecode VM, STomp's and the player's included. The proxy rename
+# takes one name map per build (scope = "build") and applies it to every script, page, stylesheet
+# and wasm file alike, so the UI scripts that call STomp (StompController) are renamed with it.
 [proxy]
-vendor = []
-names = ["__systemya_no_proxy_substitution_7f81"]
+scope = "build"
+names = ["stomp", "epoxy", "libcurl", "wisp"]
+# `wisp` is also the option key an outside caller passes to STomp ({ wisp }), so it stays as is
+# where it is a key and is renamed everywhere else.
+keep_keys = ["wisp"]
+# The relay's subprotocol and host, which the relay itself checks, and the storage keys the browser
+# UI keeps a visitor's session, address bar and settings under, which must not change per build.
+keep = ["wisp-v2", "holywisp.fracit.al", "stomp-demo:", "stomp-filters:", "stomp:debug-transport"]
+# STomp's stores (IndexedDB, caches, storage keys) take fixed substitutes, the same in every build,
+# so a visitor's cookies, settings and caches survive a deploy.
+store_names = [
+  "stompCookies",
+  "stompStorage",
+  "stompConfig",
+  "stompServiceWorkers",
+  "stompClientOrigins",
+  "stompClientHints",
+  "stompMediaLoads",
+  "stompDeviceIds",
+  "stompPermissions",
+  "stompDeviceGrants",
+  "stompPasskeys",
+  "stomp-wisp-carrier",
+  "stomp-http-cache",
+  "stomp-rewrite-cache",
+  "stomp-adblock",
+  "stomp-document-bundles",
+  "stomp-demo-themes",
+  "stomp-ech",
+]
+
+[proxy.store_tokens]
+stomp = "gdosx"
+wisp = "qhzv"
