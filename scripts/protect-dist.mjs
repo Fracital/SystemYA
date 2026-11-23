@@ -95,7 +95,7 @@ const { files, leaks } = scanDist(dir, canaries);
 if (leaks.length) {
   for (const line of summarize(leaks)) console.error(`leak: ${line}`);
   failures.push(
-    `${new Set(leaks.map((l) => l.value)).size} of ${canaries.length} canaries found ${leaks.length} times in ${new Set(leaks.map((l) => l.file)).size} of ${files} served files`,
+    `${new Set(leaks.map((l) => l.value)).size} of ${canaries.length} canaries found ${leaks.length} times in ${new Set(leaks.map((l) => l.path)).size} of ${files} served files`,
   );
 } else
   console.log(

@@ -7,8 +7,9 @@ import { fileURLToPath } from "node:url";
  * The leak gate's scan: every served file (pages, scripts, the service worker and workers, wasm,
  * JSON, gzip data, unpacked as the page unpacks it) is searched for each canary in canaries.json
  * (scripts/make-canaries.mjs) as written, in base64 (standard and URL-safe, at each of the three
- * byte alignments) and URL-encoded (encodeURIComponent, and every byte as %XX in either case).
- * Matching is exact and case-sensitive.
+ * byte alignments) and URL-encoded (encodeURIComponent, and every byte as %XX in either case). A
+ * file with %XX escapes is also read with them decoded, so a canary escaped only in part (`%5F`
+ * for `_`) is found too. Matching is exact and case-sensitive.
  */
 
 /** The base64 text that spells `bytes` wherever they sit in an encoded run: for each of the three
@@ -72,8 +73,27 @@ export function compile(canaries) {
 
 /** The bytes a served file holds as the browser and the page read them. */
 function* contents(path, bytes) {
-  yield ["", bytes];
-  if (path.endsWith(".gz")) yield [" (unpacked)", gunzipSync(bytes)];
+  const views = [["", bytes]];
+  if (path.endsWith(".gz")) views.push([" (unpacked)", gunzipSync(bytes)]);
+  for (const [label, data] of views) {
+    yield [label, data];
+    if (ESCAPE.test(data.toString("latin1")))
+      yield [`${label} (%XX decoded)`, percentDecoded(data)];
+  }
+}
+
+const ESCAPE = /%[0-9A-Fa-f]{2}/;
+
+/** The bytes with every %XX escape replaced by the byte it stands for. */
+export function percentDecoded(bytes) {
+  return Buffer.from(
+    bytes
+      .toString("latin1")
+      .replace(/%([0-9A-Fa-f]{2})/g, (_, hex) =>
+        String.fromCharCode(parseInt(hex, 16)),
+      ),
+    "latin1",
+  );
 }
 
 export function scanDist(dir, canaries) {
@@ -90,9 +110,21 @@ export function scanDist(dir, canaries) {
       throw error;
     }
     files++;
-    for (const [label, data] of contents(path, bytes))
-      for (const hit of match(data))
-        leaks.push({ file: `${relative(dir, path)}${label}`, ...hit });
+    // a decoded view reports only what the view it came from did not show
+    const seen = new Set();
+    for (const [label, data] of contents(path, bytes)) {
+      const hits = match(data);
+      const base = label.replace(/ \(%XX decoded\)$/, "");
+      for (const hit of hits) {
+        if (label !== base && seen.has(`${base}\0${hit.value}`)) continue;
+        leaks.push({
+          file: `${relative(dir, path)}${label}`,
+          path: String(name),
+          ...hit,
+        });
+      }
+      for (const hit of hits) seen.add(`${label}\0${hit.value}`);
+    }
   }
   return { files, leaks };
 }
@@ -138,7 +170,7 @@ if (
   for (const line of summarize(leaks)) console.error(line);
   if (leaks.length) {
     const distinct = new Set(leaks.map((l) => l.value)).size;
-    const where = new Set(leaks.map((l) => l.file)).size;
+    const where = new Set(leaks.map((l) => l.path)).size;
     console.error(
       `Leak gate: ${distinct} of ${canaries.length} canaries found ${leaks.length} times in ${where} of ${files} served files`,
     );

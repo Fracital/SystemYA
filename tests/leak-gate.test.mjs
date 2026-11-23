@@ -44,11 +44,12 @@ test("the gate finds a canary in plain, base64 and URL-encoded form", () => {
       bytes,
     ]),
     "vendor/rt/data.dat.gz": gzipSync(Buffer.from(`rule ${canary.value}`)),
+    "ui/partial.html": `<a href="/q?x=${canary.value.replace(/\$/g, "%24").replace(/\./g, "%2e")}">x</a>`,
     "clean.js": "const fine = 1;",
   });
   try {
     const { files, leaks } = scanDist(dir, [canary]);
-    assert.equal(files, 8);
+    assert.equal(files, 9);
     const found = new Set(leaks.map((l) => `${l.file} ${l.encoding}`));
     for (const expected of [
       "sw.js plain",
@@ -58,6 +59,7 @@ test("the gate finds a canary in plain, base64 and URL-encoded form", () => {
       "vendor/rt/pc.js URL-encoded",
       "vendor/rt/core.wasm plain",
       "vendor/rt/data.dat.gz (unpacked) plain",
+      "ui/partial.html (%XX decoded) plain",
     ])
       assert.ok(found.has(expected), `missed ${expected}: ${[...found]}`);
     assert.equal(
