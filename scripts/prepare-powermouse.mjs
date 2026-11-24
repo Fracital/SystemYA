@@ -147,14 +147,6 @@ export function patches({
         ],
         `\${DIRECTORY}${runtime.assets.serviceWorker}`,
       ],
-      // 6ea4b8de hands register()'s promise to the controller unawaited. A registration that
-      // resolves empty (Playwright's serviceWorkers: "block" resolves it with undefined) then
-      // throws from a later turn, outside boot(), which catches the same throw when it happens
-      // inside startController. Awaiting keeps that throw inside boot().
-      [
-        ": navigator.serviceWorker.register(",
-        ": await navigator.serviceWorker.register(",
-      ],
       [
         // the transport's directory became CFG.transports' (transportPath) in e5f74c5
         [

@@ -60,7 +60,7 @@
     "@noble/hashes": "^2.4.0",
     "@ruffle-rs/ruffle": "0.3.0",
     "@smithy/util-base64": "^4.5.2",
-    "@sysce/stomp": "github:Fracital/powerMouse#05f3e91ebc6a0428fbcc5985b21f169e281da153",
+    "@sysce/stomp": "github:Fracital/powerMouse#ad212d731f81835c9bca10782343e6fd66789cd3",
     "@titaniumnetwork-dev/ultraviolet": "https://github.com/titaniumnetwork-dev/Ultraviolet/releases/download/v3.2.8/titaniumnetwork-dev-ultraviolet-headers.tgz",
     "@tomphttp/bare-server-node": "^2.0.6",
     "@types/dockerode": "^4.0.1",
