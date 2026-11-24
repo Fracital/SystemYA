@@ -706,9 +706,11 @@ test("CI checks out the submodule, pinned shallow", async () => {
       /actions\/checkout@v\d+\n\s+with:\n\s+submodules: true/,
     );
   const pkg = JSON.parse(await source("package.json"));
+  // a published nightly, or, until that nightly exists, the same commit of the
+  // powerMouse repository (its prepack build is what prepare:stomp copies)
   assert.match(
     pkg.dependencies["@sysce/stomp"],
-    /^\d+\.\d+\.\d+-nightly\.\d+\.g[0-9a-f]+$/,
+    /^(?:\d+\.\d+\.\d+-nightly\.\d+\.g[0-9a-f]+|github:Fracital\/powerMouse#[0-9a-f]{40})$/,
   );
   // the runtime's folders are minted per build under this root (prepare-stomp.mjs)
   assert.equal(config.runtimeRoot, "/vendor/");

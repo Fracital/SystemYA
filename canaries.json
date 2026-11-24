@@ -285,6 +285,10 @@
       "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
     },
     {
+      "value": "$stomp$here",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
+    },
+    {
       "value": "$stomp$historyRun",
       "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
     },
@@ -517,6 +521,10 @@
       "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
     },
     {
+      "value": "$stomp$upgrade",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
       "value": "$stomp$webrtc",
       "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rtcWorker.js)"
     },
@@ -559,6 +567,10 @@
     {
       "value": "$stompDemo$token",
       "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
+    },
+    {
+      "value": "$stompEncoded",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
     },
     {
       "value": "$wisp",
@@ -1165,6 +1177,10 @@
       "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/injectDocument.js)"
     },
     {
+      "value": "__stompRtcLibrary",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rewriterLib.js)"
+    },
+    {
       "value": "__stompRtcOut",
       "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/rewriterLib.js)"
     },
@@ -1417,10 +1433,6 @@
       "reason": "website2 proxy glue (src/lib/cookies.ts)"
     },
     {
-      "value": "directWispURL",
-      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
-    },
-    {
       "value": "epoxy ",
       "reason": "the name epoxy as a word"
     },
@@ -1647,10 +1659,6 @@
     {
       "value": "oauthThroughStomp",
       "reason": "SystemYA's proxy glue (src/fracital/auth.ts)"
-    },
-    {
-      "value": "offlineWithWisp",
-      "reason": "powerMouse UI name (vendor/powermouse/demo/public/pm/main.js)"
     },
     {
       "value": "opensWisp",
@@ -2038,6 +2046,10 @@
     },
     {
       "value": "stompError",
+      "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
+    },
+    {
+      "value": "stompHsts",
       "reason": "STomp runtime name (node_modules/@sysce/stomp/dist/Controller.js)"
     },
     {
