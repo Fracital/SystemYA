@@ -12,13 +12,21 @@ import { fileURLToPath } from "node:url";
 import { checkNeutralDist } from "./check-neutral-dist.mjs";
 import { loadCanaries, scanDist, summarize } from "./check-leaks.mjs";
 import { REPORT, loadReport, vmInventory, vmProblems } from "./check-vm.mjs";
+import {
+  builtLibraryFiles,
+  joinLibrary,
+  libraryProblems,
+  splitLibrary,
+} from "./rewriter-library.mjs";
 
 /**
  * The last step of `npm run build`: protects dist/ in place with estrogen (@sysce/estrogen,
- * estrogen.toml), then runs the leak gate. The build fails if estrogen finds a canary, leaves a
- * file unprotected or a script outside the VM (`--require-vm`), if any served script is outside
- * the VM by its JSON report (scripts/check-vm.mjs), if any canary in canaries.json is in a served
- * file (scripts/check-leaks.mjs), or if the output is no longer neutral.
+ * estrogen.toml), then runs the leak gate. The build fails if estrogen finds a canary or leaves a
+ * file unprotected, if any served script but the rewriter library's statements is outside the VM
+ * by its JSON report (scripts/check-vm.mjs; the statements take the literal pool for
+ * the reason in scripts/rewriter-library.mjs, and must read back as the runtime reads them), if any
+ * canary in canaries.json is in a served file (scripts/check-leaks.mjs), or if the output is no
+ * longer neutral.
  *
  * estrogen writes no header (`--marker ""`), so its output carries nothing that names it, and
  * nothing in dist/ tells a protected tree from a fresh one. estrogen rewrites a tree once, so the
@@ -56,11 +64,14 @@ export function protectedFiles(dir, stamp = STAMP) {
   return found;
 }
 
-/** Records the files a run wrote: those its report lists as obfuscated, and the files it added. */
+/** Records the files a run wrote: those its report lists as obfuscated, and the files it added.
+ * A file the report lists that is gone (a rewriter library statement, joined into its library
+ * again, which `added` holds) is not recorded. */
 export function recordProtected(dir, report, added, stamp = STAMP) {
   const written = (report.files ?? [])
     .filter((file) => file.status === "obfuscated")
-    .map((file) => relative(dir, resolve(file.path)));
+    .map((file) => relative(dir, resolve(file.path)))
+    .filter((path) => existsSync(join(dir, path)));
   const all = existsSync(stamp) ? JSON.parse(readFileSync(stamp, "utf8")) : {};
   all[dir] = hashes(dir, [...written, ...added]);
   mkdirSync(dirname(stamp), { recursive: true });
@@ -91,9 +102,12 @@ export function reportProblems(report, status, stderr) {
   return problems;
 }
 
-function protect(dir, canaryList) {
+function protect(dir, canaryList, library = []) {
   const bin = resolve("node_modules/.bin/estrogen");
   mkdirSync(dirname(REPORT), { recursive: true });
+  // The rewriter library's statements go outside the VM (scripts/rewriter-library.mjs), so
+  // estrogen's own --require-vm cannot hold: scripts/check-vm.mjs holds every other script to it.
+  const statements = library.flatMap((path) => splitLibrary(dir, path));
   const run = (...args) => {
     const done = spawnSync(
       bin,
@@ -108,7 +122,7 @@ function protect(dir, canaryList) {
         "--no-function-source-warning",
         "--marker",
         "",
-        "--require-vm",
+        ...statements.flatMap((path) => ["--no-vm-glob", path]),
         "--report",
         REPORT,
         ...args,
@@ -135,6 +149,11 @@ function protect(dir, canaryList) {
     );
   }
   if (result.report?.summary) {
+    for (const path of library) joinLibrary(dir, path);
+    for (const path of library)
+      failures.push(
+        ...libraryProblems(readFileSync(join(dir, path), "utf8"), path),
+      );
     const added = scripts(dir).filter((path) => !before.has(path));
     recordProtected(dir, result.report, added);
     console.log(
@@ -168,13 +187,14 @@ if (
       `${dir} is already protected (${already.slice(0, 3).join(", ")}${already.length > 3 ? ", ..." : ""}); build it again first`,
     );
 
-  const { failures, report } = protect(dir, canaryList);
+  const library = builtLibraryFiles(dir);
+  const { failures, report } = protect(dir, canaryList, library);
 
   if (report?.summary) {
-    const inventory = vmInventory(dir, report);
+    const inventory = vmInventory(dir, report, library);
     failures.push(...vmProblems(inventory));
     console.log(
-      `VM: ${inventory.vm.length} of ${inventory.scripts - inventory.runtime.length} scripts (${inventory.classicShell.length} classic with a global shell), ${inventory.runtime.length} shared runtime, ${inventory.fallback.length} not VM, ${inventory.unprotected.length} unprotected`,
+      `VM: ${inventory.vm.length} of ${inventory.scripts - inventory.runtime.length - inventory.library.length} scripts (${inventory.classicShell.length} classic with a global shell), ${inventory.runtime.length} shared runtime, ${inventory.library.length} rewriter library files of literal-pool statements, ${inventory.fallback.length} not VM, ${inventory.unprotected.length} unprotected`,
     );
   }
 

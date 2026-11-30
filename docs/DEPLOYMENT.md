@@ -271,7 +271,17 @@ The last step of `npm run build` is `scripts/protect-dist.mjs`. It runs
 estrogen (`@sysce/estrogen`, pinned exactly, settings in `estrogen.toml`) over
 `dist/` in place: every served script, the service worker, workers and player
 included, is compiled to estrogen's bytecode VM, with one shared VM runtime.
-estrogen writes no header (`--marker ""`), so no served file names it, and its
+The one exception is STomp's rewriter library (the `rewriterLib` asset,
+`rl.<stamp>.js`, in the runtime folder and in Tor mode's). The runtime cuts
+that file's four statements out of its text by the line each starts on, and
+hands frames the text of the functions it made, which a VM chunk does not
+keep: with the file in the VM, every proxied page raised `the rewriterLib
+asset has no __<token>Deferred` (powerMouse g2259dee, 2026-11-29). So
+`scripts/rewriter-library.mjs` cuts the file into its statements, estrogen
+protects each outside the VM (`--no-vm-glob`: encrypted string pool and
+renamed names), the pool of each is moved inside its function, and the four
+are joined again one per line, as powerMouse's protected demo does. The build
+then reads each statement back as the runtime does. estrogen writes no header (`--marker ""`), so no served file names it, and its
 JSON run report (`--report`) goes to
 `node_modules/.cache/systemya-protect/report.json`, outside `dist/`. The proxy
 rename takes one name map per build (`[proxy] scope = "build"`) for every
@@ -281,10 +291,14 @@ survive a deploy, and `wisp` stays as is where it is the option key an outside
 caller passes (`keep_keys`). The step then runs the leak gate. The build fails
 when any of these hold:
 
-- estrogen finds a canary from `canaries.json` in what it writes, leaves a file
-  unchanged, or leaves a script outside the VM (`--require-vm`)
+- estrogen finds a canary from `canaries.json` in what it writes, or leaves a
+  file unchanged
 - a served script is not in the VM by the report, or is not the one shared
-  runtime (`scripts/check-vm.mjs`)
+  runtime, or is a rewriter library file with a statement the report does not
+  list as a literal-pool file outside the VM (`scripts/check-vm.mjs`)
+- a rewriter library statement is not found at the start of its line, does not
+  evaluate to a function, or its function's text does not evaluate again
+  (`scripts/rewriter-library.mjs`)
 - a canary from `canaries.json` is in any served file, as written, in base64
   or URL-encoded (`scripts/check-leaks.mjs`)
 - the output is no longer neutral
