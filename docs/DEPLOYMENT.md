@@ -269,19 +269,30 @@ that frame and replaces its history entry (`src/systemya/player.ts`).
 
 The last step of `npm run build` is `scripts/protect-dist.mjs`. It runs
 estrogen (`@sysce/estrogen`, pinned exactly, settings in `estrogen.toml`) over
-`dist/` in place: every served script, the service worker, workers and player
-included, is compiled to estrogen's bytecode VM, with one shared VM runtime.
-The one exception is STomp's rewriter library (the `rewriterLib` asset,
-`rl.<stamp>.js`, in the runtime folder and in Tor mode's). The runtime cuts
-that file's four statements out of its text by the line each starts on, and
-hands frames the text of the functions it made, which a VM chunk does not
-keep: with the file in the VM, every proxied page raised `the rewriterLib
-asset has no __<token>Deferred` (powerMouse g2259dee, 2026-11-29). So
-`scripts/rewriter-library.mjs` cuts the file into its statements, estrogen
-protects each outside the VM (`--no-vm-glob`: encrypted string pool and
-renamed names), the pool of each is moved inside its function, and the four
-are joined again one per line, as powerMouse's protected demo does. The build
-then reads each statement back as the runtime does. estrogen writes no header (`--marker ""`), so no served file names it, and its
+`dist/` in place. SystemYA's own scripts, the player included, are compiled to
+estrogen's bytecode VM, with one shared VM runtime. STomp's runtime is not:
+every script in its two folders (`stomp-build.json` `directory` and
+`torDirectory`: the inject bundles, the service worker, the workers, the
+rewriter library, the controller and the transports) takes estrogen's literal
+pool and name passes instead (`--no-vm-glob`: every string encrypted, every
+name renamed), as powerMouse's protected demo treats its `runtime/**`. A
+proxied page's code runs through the inject's hooks on nearly every property
+access, and in the VM each hook ran in the bytecode interpreter: a Google
+search, answered with Google's reCAPTCHA page, held the tab's main thread for
+31 s in Brave 158 (2026-11-30).
+
+The rewriter library (the `rewriterLib` asset, `rl.<stamp>.js`) needs one more
+step. The runtime cuts that file's four statements out of its text by the line
+each starts on, and hands frames the text of the functions it made, which a
+VM chunk does not keep: with the file in the VM, every proxied page raised `the
+rewriterLib asset has no __<token>Deferred` (powerMouse g2259dee, 2026-11-29).
+So `scripts/rewriter-library.mjs` cuts the file into its statements, estrogen
+protects each as a file of its own, the pool of each is moved inside its
+function, and the four are joined again one per line, as powerMouse's
+protected demo does. The build then reads each statement back as the runtime
+does.
+
+estrogen writes no header (`--marker ""`), so no served file names it, and its
 JSON run report (`--report`) goes to
 `node_modules/.cache/systemya-protect/report.json`, outside `dist/`. The proxy
 rename takes one name map per build (`[proxy] scope = "build"`) for every
@@ -293,9 +304,10 @@ when any of these hold:
 
 - estrogen finds a canary from `canaries.json` in what it writes, or leaves a
   file unchanged
-- a served script is not in the VM by the report, or is not the one shared
-  runtime, or is a rewriter library file with a statement the report does not
-  list as a literal-pool file outside the VM (`scripts/check-vm.mjs`)
+- a script of SystemYA's own is not in the VM by the report, or is not the one
+  shared runtime; a script in STomp's runtime folders is in the VM, or is not
+  a literal-pool file the report lists; or a rewriter library file has a
+  statement the report does not list as one (`scripts/check-vm.mjs`)
 - a rewriter library statement is not found at the start of its line, does not
   evaluate to a function, or its function's text does not evaluate again
   (`scripts/rewriter-library.mjs`)

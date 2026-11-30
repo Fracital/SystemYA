@@ -3,7 +3,11 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { vmInventory, vmProblems } from "../scripts/check-vm.mjs";
+import {
+  runtimeFolders,
+  vmInventory,
+  vmProblems,
+} from "../scripts/check-vm.mjs";
 import {
   protectedFiles,
   recordProtected,
@@ -70,6 +74,74 @@ test("the VM inventory reads estrogen's report and finds the shared runtime", ()
       ).length,
       1,
     );
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+});
+
+test("STomp's runtime folders stay out of the VM, and the rest stays in it", () => {
+  const dir = tree({
+    "a1b2c3d4e5f60718.js": "export const V=1;",
+    "_astro/page.js": 'import{V as $x}from"../a1b2c3d4e5f60718.js";',
+    "ui/ma.js": "var x;",
+    "vendor/0a1b2c3d/dc.1234abcd.js": "1",
+    "vendor/0a1b2c3d/sw.1234abcd.js": "2",
+    "vendor/4e5f6a7b/dc.1234abcd.js": "3",
+    "vendor/pl/player.js": "4",
+  });
+  const literal = (path) =>
+    entry(dir, path, "literals", { fallback: "no_vm_globs" });
+  try {
+    const outside = runtimeFolders({
+      directory: "/vendor/0a1b2c3d/",
+      torDirectory: "/vendor/4e5f6a7b/",
+    });
+    assert.deepEqual(outside, ["vendor/0a1b2c3d", "vendor/4e5f6a7b"]);
+    const report = {
+      version: 1,
+      roots: [dir],
+      files: [
+        entry(dir, "_astro/page.js", "vm-shared"),
+        entry(dir, "ui/ma.js", "vm-classic"),
+        literal("vendor/0a1b2c3d/dc.1234abcd.js"),
+        literal("vendor/0a1b2c3d/sw.1234abcd.js"),
+        literal("vendor/4e5f6a7b/dc.1234abcd.js"),
+        entry(dir, "vendor/pl/player.js", "vm-classic"),
+      ],
+    };
+    const inventory = vmInventory(dir, report, { outside });
+    assert.deepEqual(inventory.outside.sort(), [
+      "vendor/0a1b2c3d/dc.1234abcd.js",
+      "vendor/0a1b2c3d/sw.1234abcd.js",
+      "vendor/4e5f6a7b/dc.1234abcd.js",
+    ]);
+    assert.deepEqual(vmProblems(inventory), []);
+    // the inject back in the VM is the stall this rule prevents
+    const inVM = {
+      ...report,
+      files: report.files.map((file) =>
+        file.path.endsWith("4e5f6a7b/dc.1234abcd.js")
+          ? entry(dir, "vendor/4e5f6a7b/dc.1234abcd.js", "vm-classic")
+          : file,
+      ),
+    };
+    assert.match(
+      vmProblems(vmInventory(dir, inVM, { outside })).join("\n"),
+      /STomp's runtime in the VM: vendor\/4e5f6a7b\/dc\.1234abcd\.js/,
+    );
+    // a script of SystemYA's own outside the VM still fails
+    const ownOutside = {
+      ...report,
+      files: report.files.map((file) =>
+        file.path.endsWith("ui/ma.js") ? literal("ui/ma.js") : file,
+      ),
+    };
+    assert.match(
+      vmProblems(vmInventory(dir, ownOutside, { outside })).join("\n"),
+      /not VM: ui\/ma\.js \(literals: no_vm_globs\)/,
+    );
+    // without the folders, the runtime outside the VM fails as any script would
+    assert.equal(vmInventory(dir, report).fallback.length, 3);
   } finally {
     rmSync(dir, { recursive: true });
   }

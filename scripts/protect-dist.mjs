@@ -11,7 +11,13 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkNeutralDist } from "./check-neutral-dist.mjs";
 import { loadCanaries, scanDist, summarize } from "./check-leaks.mjs";
-import { REPORT, loadReport, vmInventory, vmProblems } from "./check-vm.mjs";
+import {
+  REPORT,
+  builtRuntimeFolders,
+  loadReport,
+  vmInventory,
+  vmProblems,
+} from "./check-vm.mjs";
 import {
   builtLibraryFiles,
   joinLibrary,
@@ -22,11 +28,11 @@ import {
 /**
  * The last step of `npm run build`: protects dist/ in place with estrogen (@sysce/estrogen,
  * estrogen.toml), then runs the leak gate. The build fails if estrogen finds a canary or leaves a
- * file unprotected, if any served script but the rewriter library's statements is outside the VM
- * by its JSON report (scripts/check-vm.mjs; the statements take the literal pool for
- * the reason in scripts/rewriter-library.mjs, and must read back as the runtime reads them), if any
- * canary in canaries.json is in a served file (scripts/check-leaks.mjs), or if the output is no
- * longer neutral.
+ * file unprotected, if any served script outside STomp's runtime folders is outside the VM by its
+ * JSON report, or any script inside them is in it (scripts/check-vm.mjs says why; the rewriter
+ * library is protected a statement at a time and must read back as the runtime reads it,
+ * scripts/rewriter-library.mjs), if any canary in canaries.json is in a served file
+ * (scripts/check-leaks.mjs), or if the output is no longer neutral.
  *
  * estrogen writes no header (`--marker ""`), so its output carries nothing that names it, and
  * nothing in dist/ tells a protected tree from a fresh one. estrogen rewrites a tree once, so the
@@ -102,12 +108,14 @@ export function reportProblems(report, status, stderr) {
   return problems;
 }
 
-function protect(dir, canaryList, library = []) {
+function protect(dir, canaryList, { library = [], outside = [] } = {}) {
   const bin = resolve("node_modules/.bin/estrogen");
   mkdirSync(dirname(REPORT), { recursive: true });
-  // The rewriter library's statements go outside the VM (scripts/rewriter-library.mjs), so
-  // estrogen's own --require-vm cannot hold: scripts/check-vm.mjs holds every other script to it.
+  // STomp's runtime folders and the rewriter library's statements go outside the VM
+  // (scripts/check-vm.mjs, scripts/rewriter-library.mjs), so estrogen's own --require-vm cannot
+  // hold: scripts/check-vm.mjs holds every other script to it.
   const statements = library.flatMap((path) => splitLibrary(dir, path));
+  const outsideVM = [...outside.map((folder) => `${folder}/**`), ...statements];
   const run = (...args) => {
     const done = spawnSync(
       bin,
@@ -122,7 +130,7 @@ function protect(dir, canaryList, library = []) {
         "--no-function-source-warning",
         "--marker",
         "",
-        ...statements.flatMap((path) => ["--no-vm-glob", path]),
+        ...outsideVM.flatMap((glob) => ["--no-vm-glob", glob]),
         "--report",
         REPORT,
         ...args,
@@ -187,14 +195,22 @@ if (
       `${dir} is already protected (${already.slice(0, 3).join(", ")}${already.length > 3 ? ", ..." : ""}); build it again first`,
     );
 
-  const library = builtLibraryFiles(dir);
-  const { failures, report } = protect(dir, canaryList, library);
+  const layout = {
+    library: builtLibraryFiles(dir),
+    outside: builtRuntimeFolders(),
+  };
+  if (!layout.outside.length || !layout.library.length)
+    throw new Error(
+      "src/systemya/stomp-build.json names no STomp runtime folders or rewriter library in this build; run npm run prepare:stomp",
+    );
+  const { failures, report } = protect(dir, canaryList, layout);
 
   if (report?.summary) {
-    const inventory = vmInventory(dir, report, library);
+    const inventory = vmInventory(dir, report, layout);
     failures.push(...vmProblems(inventory));
+    const outside = inventory.outside.length + inventory.library.length;
     console.log(
-      `VM: ${inventory.vm.length} of ${inventory.scripts - inventory.runtime.length - inventory.library.length} scripts (${inventory.classicShell.length} classic with a global shell), ${inventory.runtime.length} shared runtime, ${inventory.library.length} rewriter library files of literal-pool statements, ${inventory.fallback.length} not VM, ${inventory.unprotected.length} unprotected`,
+      `VM: ${inventory.vm.length} of ${inventory.scripts - inventory.runtime.length - outside} scripts (${inventory.classicShell.length} classic with a global shell), ${inventory.runtime.length} shared runtime; STomp's runtime outside it: ${outside} scripts with the literal pool (${inventory.library.length} rewriter library files of statements), ${inventory.inVM.length} in the VM; ${inventory.fallback.length} not VM, ${inventory.unprotected.length} unprotected`,
     );
   }
 

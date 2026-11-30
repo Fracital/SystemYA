@@ -176,7 +176,7 @@ test("the VM inventory takes a library only when each statement was a literal-po
         ),
       ),
     };
-    const inventory = vmInventory(dir, report, library);
+    const inventory = vmInventory(dir, report, { library });
     assert.deepEqual(inventory.library, library);
     assert.deepEqual(inventory.unprotected, []);
     assert.deepEqual(inventory.fallback, []);
@@ -191,12 +191,12 @@ test("the VM inventory takes a library only when each statement was a literal-po
       ),
     };
     assert.match(
-      vmProblems(vmInventory(dir, vmStatement, library)).join("\n"),
+      vmProblems(vmInventory(dir, vmStatement, { library })).join("\n"),
       /not protected: vendor\/0a1b2c3d\/rl\.1234abcd\.js: statement vendor\/0a1b2c3d\/rl\.1234abcd\.statement1\.js \(obfuscated, vm-classic\)/,
     );
     const gone = { ...report, files: report.files.slice(1) };
     assert.match(
-      vmProblems(vmInventory(dir, gone, library)).join("\n"),
+      vmProblems(vmInventory(dir, gone, { library })).join("\n"),
       /statement0\.js \(not in estrogen's report\)/,
     );
   } finally {

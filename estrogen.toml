@@ -1,6 +1,7 @@
 # estrogen's settings for dist/ (scripts/protect-dist.mjs).
 #
-# Every script goes through the bytecode VM, STomp's and the player's included. The proxy rename
+# SystemYA's own scripts and the player's go through the bytecode VM; STomp's runtime folders take
+# the literal pool and name passes (scripts/protect-dist.mjs, scripts/check-vm.mjs). The proxy rename
 # takes one name map per build (scope = "build") and applies it to every script, page, stylesheet
 # and wasm file alike, so the UI scripts that call STomp (StompController) are renamed with it.
 [proxy]

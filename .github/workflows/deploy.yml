@@ -35,6 +35,10 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      # A git pin of @sysce/stomp installs without dist/, which the tests read
+      # (tests/browser-ui.test.mjs); the build's prebuild makes it too late for verify.
+      - name: Build STomp's runtime when the pin has none
+        run: node scripts/ensure-stomp-dist.mjs
       - name: Verify source and history
         run: npm run verify
       - name: Build the static Astro SPA
