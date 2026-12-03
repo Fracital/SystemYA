@@ -10,6 +10,118 @@ files and proxies Holt chat, the Holy Unblocker games SDK and Fracital Accounts
 sign-in. The website2 and Fracital sources are kept as reference code, not run
 as a Node server.
 
+## Quickstart: host it on a Debian server
+
+You need a Debian 12 or 13 server with a public IP, and a domain whose DNS
+`A` record points at that IP. Open ports 22, 80 and 443 in the server's
+firewall, then run every command below on the server over SSH.
+
+The site and its browser page (`/?2`, which uses Fracital's public relay)
+work on any host. Chat, the games catalog and sign-in go through the edge
+proxies in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), so on your own server
+those pages load but stay empty.
+
+### 1. Install Node.js from NodeSource
+
+```bash
+sudo apt update
+sudo apt install -y curl git
+curl -fsSL https://deb.nodesource.com/setup_26.x | sudo bash -
+sudo apt install -y nodejs
+node -v
+```
+
+`node -v` should print `v26` or newer. Other versions are listed at
+<https://nodesource.com/products/distributions>.
+
+### 2. Clone and build
+
+```bash
+git clone --recurse-submodules https://github.com/Fracital/SystemYA.git
+cd SystemYA
+npm ci
+npm run build
+```
+
+`--recurse-submodules` fetches `vendor/powermouse`, the browser page's UI.
+SystemYA needs no `.env`.
+
+### 3. Run it with PM2
+
+```bash
+sudo npm install -g pm2
+pm2 serve dist 4321 --name systemya --spa
+pm2 save
+pm2 startup
+```
+
+`pm2 startup` prints one `sudo env PATH=...` line. Copy it, run it, then run
+`pm2 save` again. PM2's static server now serves `dist/` on port 4321 and
+comes back after a reboot. `--spa` answers unknown paths with `index.html`,
+as the production edge does. `pm2 logs systemya` shows its output.
+
+Do not use `npm start` here: it runs `astro preview`, which answers only
+requests for `localhost`, so every request through Caddy gets "Blocked
+request". Keep port 4321 closed in the firewall; Caddy reaches it locally.
+
+After a `git pull`, run
+`git submodule update --init && npm ci && npm run build && pm2 restart systemya`.
+
+### 4. Put Caddy in front for HTTPS
+
+Caddy gets a Let's Encrypt certificate by itself and renews it.
+
+```bash
+sudo apt install -y caddy
+sudo nano /etc/caddy/Caddyfile
+```
+
+Replace the whole file with this, using your own domain:
+
+```caddyfile
+systemya.example.com {
+	reverse_proxy 127.0.0.1:4321
+}
+```
+
+```bash
+sudo systemctl reload caddy
+```
+
+Open `https://systemya.example.com`.
+
+### Alternative: nginx and certbot
+
+Save this as `/etc/nginx/sites-available/systemya`:
+
+```nginx
+server {
+	listen 80;
+	server_name systemya.example.com;
+
+	location / {
+		proxy_pass http://127.0.0.1:4321;
+		proxy_http_version 1.1;
+		proxy_set_header Upgrade $http_upgrade;
+		proxy_set_header Connection "upgrade";
+		proxy_set_header Host $host;
+		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+		proxy_set_header X-Forwarded-Proto $scheme;
+	}
+}
+```
+
+```bash
+sudo apt install -y nginx certbot python3-certbot-nginx
+sudo ln -s /etc/nginx/sites-available/systemya /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot --nginx -d systemya.example.com
+```
+
+certbot adds the HTTPS server block and renews the certificate on a timer.
+The `Upgrade` and `Connection` headers pass WebSockets through, the same
+config shape as Fracital's and Holy Unblocker's.
+
 ## Development
 
 Requires Node.js 22.22.1+ for local source work. CI uses Node 26.
