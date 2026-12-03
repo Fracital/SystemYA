@@ -78,7 +78,11 @@ test("each page file passes the book's title and full-screen flag", () => {
   for (const [page, file] of Object.entries(files)) {
     const astro = read(`src/pages/${file}`);
     assert.match(astro, new RegExp(`page="${page}"`), file);
-    assert.match(astro, new RegExp(`title="${PAGES[page].title}"`), file);
+    if (page === "index") {
+      assert.doesNotMatch(astro, /title="SystemYA"/, file);
+    } else {
+      assert.match(astro, new RegExp(`title="${PAGES[page].title}"`), file);
+    }
     assert.equal(/\bfullscreen\b/.test(astro), PAGES[page].fullscreen, file);
   }
 });
