@@ -6,6 +6,8 @@ name: Deploy
 on:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [stomp-updated, holywisp-client-updated, powermouse-updated]
   workflow_dispatch: {}
 
 concurrency:
