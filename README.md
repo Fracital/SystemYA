@@ -10,7 +10,30 @@ files and proxies Holt chat, the Holy Unblocker games SDK and Fracital Accounts
 sign-in. The website2 and Fracital sources are kept as reference code, not run
 as a Node server.
 
-## Quickstart: host it on a Debian server
+## Quickstart with holyWisp (recommended)
+
+Install the unified `holywisp` CLI (Linux, macOS, Windows). It checks for updates automatically before launching (`HOLYWISP_NO_AUTO_UPDATE=1` disables it):
+
+```sh
+# Linux / macOS
+curl -fsSL https://raw.githubusercontent.com/Fracital/holyWisp/master/install.sh | sh
+```
+
+```powershell
+# Windows (PowerShell)
+irm https://raw.githubusercontent.com/Fracital/holyWisp/master/install.ps1 | iex
+```
+
+Clone, install, and build under `holywisp`:
+
+```sh
+git clone --recurse-submodules https://github.com/Fracital/SystemYA.git
+cd SystemYA
+holywisp install
+holywisp run build
+```
+
+## Quickstart: host it on a Debian server (legacy npm)
 
 You need a Debian 12 or 13 server with a public IP, and a domain whose DNS
 `A` record points at that IP. Open ports 22, 80 and 443 in the server's
