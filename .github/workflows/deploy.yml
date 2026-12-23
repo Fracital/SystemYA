@@ -25,8 +25,7 @@ env:
 
 jobs:
   build:
-    # divide's untrusted CI pool (CT 208): public internet only, no secrets
-    runs-on: [divide, ci]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
@@ -59,10 +58,8 @@ jobs:
 
   deploy:
     needs: build
-    # divide's trusted deploy runner (CT 208, runner group deploy). The group only admits this
-    # workflow on main. The runner is persistent and shared, so the SSH key and config live in
-    # RUNNER_TEMP and are removed when the job ends, never in the runner user's ~/.ssh.
-    runs-on: [divide, deploy]
+    # Uses GitHub-hosted ubuntu-latest with ProxyJump through divide to edge (CT 208 is retired).
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:

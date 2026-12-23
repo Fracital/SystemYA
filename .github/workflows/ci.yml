@@ -10,8 +10,7 @@ permissions:
 
 jobs:
   verify:
-    # divide's untrusted CI pool (CT 208): public internet only, no secrets
-    runs-on: [divide, ci]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
